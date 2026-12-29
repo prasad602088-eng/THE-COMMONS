@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Commons — Official Community Sharing</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ee;
+ --primary:#1d4ed8;--primary2:#2563eb;--teal:#0f766e;--violet:#6d28d9;
+ --success:#15803d;--warning:#b45309;--danger:#b91c1c;
+ --shadow:0 6px 24px rgba(15,23,42,.07)
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}#root{max-width:1240px;margin:auto;padding:0 22px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--violet));color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
+.brand h1{font-size:22px;margin:0;font-weight:800}.tagline{font-size:12px;color:var(--muted);margin-top:3px}
+.userchip{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:999px;box-shadow:var(--shadow)}
+.av{width:29px;height:29px;border-radius:50%;background:#dbeafe;color:#1e40af;display:grid;place-items:center;font-size:11px;font-weight:800}
+.switch{background:none;border:0;color:var(--muted);font-size:11px;text-decoration:underline}
+.tabs{display:flex;gap:6px;overflow:auto;padding:14px 0 20px}.tabs button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-weight:700;white-space:nowrap}.tabs button:hover{background:#eaf0f8}.tabs button.active{background:#e8efff;color:#1d4ed8}
+.gate{max-width:440px;margin:12vh auto;text-align:center}.gate .brand-mark{margin:auto;width:62px;height:62px;font-size:26px}.gate h2{font-size:29px;margin:18px 0 8px}.gate p{color:var(--muted);line-height:1.55;font-size:14px}.gate input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#fff}
+.btn-primary{border:0;background:var(--primary);color:#fff;padding:11px 15px;border-radius:9px;font-weight:700}.btn-primary:hover{background:var(--primary2)}
+.btn-outline{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 13px;border-radius:9px;font-weight:700}
+.btn-danger{border:1px solid #fecaca;background:#fff;color:var(--danger);padding:9px 12px;border-radius:9px;font-weight:700}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:240px}.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);padding:7px 11px;border-radius:999px;font-size:12px}.chip.active{background:#172033;color:#fff;border-color:#172033}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.card,.panel,.list-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.card{padding:16px;position:relative}.card-top{display:flex;justify-content:space-between;gap:12px}.emoji{font-size:29px}.card h3{font-size:16px;margin:8px 0 4px}.cat,.muted{color:var(--muted);font-size:12px}.desc{color:#475569;font-size:13px;line-height:1.5;margin:12px 0;min-height:39px}.meta{border-top:1px dashed var(--line);padding-top:10px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:8px}.location-line{margin:8px 0;color:var(--muted);font-size:13px;word-break:break-word}
+.form-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form-row>input{flex:1;min-width:180px}
+.actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.actions button{flex:1}
+.actions .btn-outline,.actions .btn-small,.actions .btn-ghost{min-width:0}.recent-badge{display:inline-block;margin:5px 0 0;padding:3px 7px;border-radius:999px;background:#eff6ff;color:var(--primary);font-size:10px;font-weight:800}.nav-hint{font-size:11px;color:var(--muted);margin-top:5px}.map-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.badge{padding:4px 8px;border-radius:999px;background:#ecfdf5;color:var(--success);font-size:10px;font-weight:800;height:max-content}.badge.loan{background:#fff7ed;color:var(--warning)}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:8px 0 20px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--primary)}h2{margin:4px 0 5px;font-size:28px}.page-head p{margin:0}
+.notice{padding:11px 13px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:12px;margin-bottom:15px}
+.panel{padding:17px;margin-bottom:15px}.form-row{display:flex;gap:9px;flex-wrap:wrap}.form-row input,.form-row select{flex:1;min-width:170px;padding:11px;border:1px solid var(--line);border-radius:9px}
+.list-card{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px;margin:9px 0}.right{text-align:right}.status{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:10px;font-weight:800}
+.chat-shell{display:grid;grid-template-columns:250px 1fr;gap:14px;min-height:440px}.chat-list,.chat-window{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.chat-list{padding:9px}.chat-person{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:9px;font-weight:700}.chat-person:hover{background:#f1f5f9}.chat-window{display:flex;flex-direction:column;padding:16px}.chat-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0}.bubble{max-width:75%;padding:9px 11px;border-radius:12px 12px 12px 3px;background:#eef2f7;display:flex;flex-direction:column;gap:3px;font-size:13px}.bubble.mine{align-self:flex-end;background:#dbeafe;border-radius:12px 12px 3px 12px}.bubble small{font-size:9px;color:var(--muted)}.compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}.compose input{flex:1;padding:11px;border:1px solid var(--line);border-radius:9px}
+.form-card{max-width:650px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}.field{margin-bottom:14px}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px}.field textarea{min-height:80px;resize:vertical}.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.cat-opt{border:1px solid var(--line);border-radius:9px;padding:9px 5px;text-align:center;font-size:10px;font-weight:700;color:var(--muted)}.cat-opt.sel{border-color:var(--primary);background:#eff6ff;color:var(--primary)}.cat-opt .em{font-size:18px;display:block;margin-bottom:3px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}.empty .e-emoji{font-size:38px;margin-bottom:8px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.48);display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(470px,100%);background:#fff;border-radius:15px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal h3{margin-top:0}.modal-actions{display:flex;gap:8px;margin-top:15px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700;z-index:50}
+footer{text-align:center;border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:var(--muted);font-size:11px}
+@media(max-width:700px){#root{padding:0 14px 50px}.page-head{flex-direction:column}.chat-shell{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(2,1fr)}.list-card{align-items:flex-start;flex-direction:column}.right{text-align:left}.tabs{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto;padding:9px 11px;font-size:12px}.service-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.actions button{flex:1 1 auto}.ai-row input{min-width:0}}
+
+
+/* Compatibility styling for enhanced features, using the official Commons visual language */
+.brand-text h1{margin:0;font-size:22px;font-weight:800;line-height:1;color:var(--ink)}
+.brand-text .tagline{font-size:12px;color:var(--muted);margin-top:3px}
+nav.tabs{display:flex;gap:6px;overflow:auto;padding:14px 0 20px;margin-bottom:0;flex-wrap:nowrap}
+nav.tabs button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-weight:700;white-space:nowrap}
+nav.tabs button:hover{background:#eaf0f8}
+nav.tabs button.active{background:#e8efff;color:var(--primary)}
+.btn-small{border:0;background:var(--primary);color:#fff;padding:10px 13px;border-radius:9px;font-weight:700;cursor:pointer}
+.btn-small:hover{background:var(--primary2)}
+.btn-small:disabled{background:#f1f5f9;color:var(--muted);border:1px solid var(--line);cursor:not-allowed}
+.btn-ghost{border:1px solid #fecaca;background:#fff;color:var(--danger);padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}
+.search-box{flex:1;min-width:240px;position:relative}
+.search-box input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.search-box input:focus{outline:none;border-color:var(--primary)}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.top-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.meta-line{border-top:1px dashed var(--line);padding-top:10px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:8px}
+.stamp{padding:4px 8px;border-radius:999px;background:#ecfdf5;color:var(--success);font-size:10px;font-weight:800;height:max-content;border:0;transform:none;font-family:inherit;letter-spacing:0;text-transform:none}
+.stamp.loan{background:#fff7ed;color:var(--warning)}
+.ai-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.ai-title{font-weight:700;color:var(--ink);margin-bottom:9px}
+.ai-row{display:flex;gap:9px;align-items:center}
+.ai-row input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ai-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.service-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8fafc;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;color:var(--ink)}
+.service-toolbar select{margin-left:auto;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.location-note{font-size:12px;color:var(--muted)}
+.service-grid{margin-bottom:22px}
+.section-title{font-size:18px;margin:0 0 14px;color:var(--ink)}
+.service-register-card{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.service-register-card h2{margin-top:0;color:var(--ink);font-size:22px}
+.register-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.register-options{display:flex;gap:8px;flex-wrap:wrap}
+.register-option{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);cursor:pointer;font-size:12px;font-weight:600}
+.register-option.sel{border-color:var(--primary);background:#e8efff;color:var(--primary)}
+.worker-note{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:16px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stat-card .num{font-size:32px;color:var(--primary);line-height:1;font-weight:800}
+.stat-card .lbl{font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.bar-track{flex:1;background:#eaf0f8;height:10px;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--primary);border-radius:6px}
+.status-pill{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
+.status-pill.pending{background:#fff7ed;color:var(--warning)}
+.status-pill.approved{background:#ecfdf5;color:var(--success)}
+.status-pill.declined{background:#fef2f2;color:var(--danger)}
+.status-pill.returned{background:#f1f5f9;color:var(--muted)}
+.activity-block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.activity-block .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.activity-block .title{font-weight:700;font-size:14.5px}
+.activity-block .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.req-msg{font-size:13px;color:var(--muted);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.req-actions{display:flex;gap:8px;margin-top:10px}
+.loading-screen{text-align:center;padding:20vh 0;color:var(--muted);font-size:18px}
+@media(max-width:700px){.register-grid{grid-template-columns:1fr}.ai-row{flex-direction:column;align-items:stretch}.ai-row .btn-small{width:100%}}
+
+</style>
+
+
+<style>
+#lang-pill{position:fixed;right:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;border-radius:999px;padding:8px 12px;box-shadow:0 6px 24px rgba(15,23,42,.25);font-size:14px}
+#lang-pill select{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;max-width:150px;cursor:pointer;outline:none}
+#lang-pill select option{color:#172033}
+#google_translate_element{position:absolute;left:-9999px;top:0;height:1px;overflow:hidden}
+.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22The%20Commons%20-%20Community%20Resource%20Sharing%22%2C%22short_name%22%3A%22The%20Commons%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5F1E6%22%2C%22theme_color%22%3A%22%232F4B3C%22%7D">
+<body>
+<div id="lang-pill" class="notranslate" translate="no"><span>🌐</span><select id="langSel" aria-label="Language" onchange="setLang(this.value)"><option value="">English</option><option value="hi">हिन्दी Hindi</option><option value="ta">தமிழ் Tamil</option><option value="te">తెలుగు Telugu</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="ml">മലയാളം Malayalam</option><option value="mr">मराठी Marathi</option><option value="gu">ગુજરાતી Gujarati</option><option value="bn">বাংলা Bengali</option><option value="pa">ਪੰਜਾਬੀ Punjabi</option><option value="or">ଓଡ଼ିଆ Odia</option><option value="as">অসমীয়া Assamese</option><option value="ur">اردو Urdu</option><option value="ne">नेपाली Nepali</option><option value="sa">संस्कृत Sanskrit</option><option value="sd">سنڌي Sindhi</option><option value="kok">कोंकणी Konkani</option><option value="mai">मैथिली Maithili</option><option value="doi">डोगरी Dogri</option><option value="mni-Mtei">ꯃꯩꯇꯩꯂꯣꯟ Manipuri</option><option value="bho">भोजपुरी Bhojpuri</option></select></div>
+<div id="google_translate_element" class="notranslate"></div>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');
+  const m=document.cookie.match(/googtrans=\/en\/([^;]+)/);
+  if(m) document.getElementById('langSel').value=decodeURIComponent(m[1]);
+}
+function setLang(code){
+  if(!code){
+    const past='Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie='googtrans=;expires='+past+';path=/';
+    document.cookie='googtrans=;expires='+past+';path=/;domain='+location.hostname;
+    location.reload(); return;
+  }
+  let tries=0;
+  (function go(){
+    const c=document.querySelector('select.goog-te-combo');
+    if(c){ c.value=code; c.dispatchEvent(new Event('change')); }
+    else if(tries++<40) setTimeout(go,250);
+    else alert('Translator could not load. Check your internet and try again.');
+  })();
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+<div id="root"><div class="loading-screen">Opening the ledger…</div></div>
+
+
+<script>
+(function registerOfflineWorker(){
+  if(!('serviceWorker' in navigator)) return;
+  const swCode = `
+    const CACHE='commons-v2';
+    self.addEventListener('install', e=>{ self.skipWaiting(); });
+    self.addEventListener('activate', e=>{ e.waitUntil(self.clients.claim()); });
+    self.addEventListener('fetch', e=>{
+      if(e.request.method!=='GET') return;
+      e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(res=>{
+        const copy=res.clone(); caches.open(CACHE).then(c=>c.put(e.request,copy)); return res;
+      }).catch(()=>cached)));
+    });
+  `;
+  try{
+    const blob=new Blob([swCode],{type:'text/javascript'});
+    const url=URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url).catch(()=>{});
+  }catch(e){}
+})();
+</script>
+
+<script>window.fbReady=new Promise(r=>{window._fbResolve=r;});
+setTimeout(()=>{ if(!window._fbOk){ window._fbResolve(); const r=document.getElementById('root'); if(r && /Opening the ledger/.test(r.textContent)) r.innerHTML='<div style="padding:40px;text-align:center;font-family:sans-serif">Could not connect. Check your internet, then refresh the page (Ctrl+Shift+R).</div>'; } },12000);</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,doc,getDoc,setDoc,deleteDoc,updateDoc,arrayUnion,query,where,limit,getDocs,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB1WUcf8n7vbrSn6r-m97tTlIOZVh7IxUU",
+  authDomain: "the-commons-eb009.firebaseapp.com",
+  projectId: "the-commons-eb009",
+  storageBucket: "the-commons-eb009.firebasestorage.app",
+  messagingSenderId: "836015314555",
+  appId: "1:836015314555:web:57e677533dd4151bf1b4de"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+const ADMIN_EMAILS = ["prasad602088@gmail.com"];
+window.isAdmin = () => !!(auth.currentUser && ADMIN_EMAILS.includes((auth.currentUser.email||'').toLowerCase()));
+window.myEmail = () => auth.currentUser ? auth.currentUser.email : '';
+window.currentUserUid = () => auth.currentUser ? auth.currentUser.uid : '';
+window.notify = (title, body) => {
+  toast('🔔 ' + title + (body ? ': ' + body : ''));
+  try{ if('Notification' in window && Notification.permission === 'granted') new Notification(title, {body}); }catch(e){}
+};
+
+/* Same window.storage API the prototype already uses, now backed by Firebase.
+   Shared data -> Firestore (realtime). Personal data -> this device only. */
+const docId = k => k.replace(':','_');
+const isShared = (k,s) => s || k === 'commons:features';
+const lsKey = k => 'commons:' + (auth.currentUser ? auth.currentUser.uid : 'anon') + ':' + k;
+const sj = o => JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const cache = {resources:{}, requests:{}};
+async function writeCol(col, arr){
+  const me = auth.currentUser.uid, ops = [], ids = new Set();
+  arr.forEach(it => {
+    ids.add(it.id);
+    if(col === 'resources'){ if(it.ownerUid === undefined) it.ownerUid = me; }
+    else {
+      if(it.requesterUid === undefined) it.requesterUid = me;
+      if(it.ownerUid === undefined) it.ownerUid = window.usersByName[it.ownerName] || '';
+    }
+    const j = sj(it);
+    if(cache[col][it.id] !== j){ cache[col][it.id] = j; ops.push(setDoc(doc(db,col,it.id), it)); }   // only changed items are written
+  });
+  Object.keys(cache[col]).forEach(id => { if(!ids.has(id)){ delete cache[col][id]; ops.push(deleteDoc(doc(db,col,id))); } });
+  try{ await Promise.all(ops); }catch(e){ cache[col] = {}; throw e; }
+}
+window.storage = {
+  async get(k, shared){
+    if(k === 'resources' || k === 'requests'){
+      const snap = await getDocs(collection(db,k)), arr = [];
+      cache[k] = {};
+      snap.forEach(d => { arr.push(d.data()); cache[k][d.id] = sj(d.data()); });
+      arr.sort((a,b)=>a.id<b.id?-1:1);
+      return {value: JSON.stringify(arr)};
+    }
+    if(k === 'profile:name'){ const u = auth.currentUser; return u ? {value: u.displayName || u.email} : null; }
+    if(isShared(k, shared)){
+      const s = await getDoc(doc(db,'shared',docId(k)));
+      return s.exists() ? {value: s.data().value} : null;
+    }
+    const v = localStorage.getItem(lsKey(k));
+    return v === null ? null : {value: v};
+  },
+  async set(k, v, shared){
+    if(k === 'profile:name') return;
+    if(k === 'resources' || k === 'requests'){ await writeCol(k, JSON.parse(v)); return; }
+    if(isShared(k, shared)){
+      await setDoc(doc(db,'shared',docId(k)), {value:v, by:auth.currentUser ? auth.currentUser.uid : null, at:Date.now()});
+      return;
+    }
+    localStorage.setItem(lsKey(k), v);
+  }
+};
+
+{ const _g = window.storage.get.bind(window.storage);
+  window.storage.get = (k,s) => Promise.race([_g(k,s), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]); }
+
+/* Realtime: whenever anyone changes shared data, update this screen */
+let notifReady = false;
+function applySnap(id, val){
+  try{
+    const d = JSON.parse(val), me = state.profileName;
+    if(id === 'resources' || id === 'requests'){ /* now stored one document per item */ }
+    else if(id === 'reviews') state.reviews = d;
+    else if(id === 'verified') state.verified = d;
+    else if(id === 'serviceWorkers') state.registeredWorkers = d;
+    else if(id === 'commons_features'){
+      state.workerRequests = d.workerRequests || [];
+      state.logistics = d.logistics || [];
+    }
+  }catch(e){}
+}
+let unsub = null, unsubCols = [];
+function listenCols(){
+  if(unsubCols.length) return;
+  ['resources','requests'].forEach(col => {
+    let first = true;
+    unsubCols.push(onSnapshot(collection(db,col), snap => {
+      const arr = [], me = state.profileName;
+      cache[col] = {};
+      snap.forEach(d => { arr.push(d.data()); cache[col][d.id] = sj(d.data()); });
+      arr.sort((a,b)=>a.id<b.id?-1:1);
+      if(col === 'requests' && !first){
+        const previous = new Map(state.requests.map(x=>[x.id,x]));
+        arr.forEach(x=>{
+          const before = previous.get(x.id);
+          if(!before && (x.ownerUid===auth.currentUser?.uid || x.ownerName===me) && x.requesterName!==me){
+            notify('New borrow request', x.requesterName+' wants '+x.resourceName);
+          }
+          if(before && before.status!==x.status && x.requesterName===me){
+            const labels = {approved:'Your request was approved',declined:'Your request was declined',returned:'The item was marked as returned'};
+            notify(labels[x.status] || 'Request updated', x.resourceName+' · '+x.status);
+          }
+        });
+      }
+      first = false;
+      state[col] = arr;
+      const a = document.activeElement;
+      if(state.profileName && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render();
+    }, e => console.error(col+' listen', e)));
+  });
+}
+function listen(){
+  listenCols();
+  if(unsub) return;
+  unsub = onSnapshot(collection(db,'shared'), snap => {
+    snap.docChanges().forEach(ch => applySnap(ch.doc.id, ch.doc.data().value));
+    const a = document.activeElement;
+    const typing = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
+    notifReady = true;
+    if(state.profileName && !typing) render();
+  }, err => console.error('Realtime error', err));
+}
+
+
+/* ---- Free AI search (Gemini through Firebase AI Logic; no secret key in this page) ---- */
+const RECAPTCHA_SITE_KEY = "6Le4kuQtAAAAAElwgcmWy6mn-DAF1KyZ_nCm8ZSY";          // <- paste your reCAPTCHA site key here (see steps)
+const RECAPTCHA_TYPE = "enterprise";            // "v3" or "enterprise" (match what you chose in App Check)
+const AI_MODELS = ["gemini-3.8-flash",
+"gemini-3.5-flash"];   // tried in order
+let aiInst = null, aiGetModel = null, lastAi = 0, aiInitP = null, aiGoodModel = null;
+const aiCache = (()=>{ try{ return JSON.parse(localStorage.getItem('commons:aicache')||'{}'); }catch(e){ return {}; } })();
+function aiSaveCache(key,val){
+  aiCache[key]=val;
+  const ks=Object.keys(aiCache); if(ks.length>60) delete aiCache[ks[0]];
+  try{ localStorage.setItem('commons:aicache',JSON.stringify(aiCache)); }catch(e){}
+}
+/* Load the AI SDK once, in the background, so the first question is not slow */
+function aiInit(){
+  if(aiInitP) return aiInitP;
+  aiInitP=(async()=>{
+    const B = 'https://www.gstatic.com/firebasejs/11.10.0/';
+    const [appMod, aiMod, acMod] = await Promise.all([import(B+'firebase-app.js'), import(B+'firebase-ai.js'), import(B+'firebase-app-check.js')]);
+    const aiApp = appMod.initializeApp(firebaseConfig, 'ai-app');
+    if(RECAPTCHA_SITE_KEY){
+      acMod.initializeAppCheck(aiApp,{
+        provider: RECAPTCHA_TYPE==="enterprise" ? new acMod.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY) : new acMod.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
+        isTokenAutoRefreshEnabled:true
+      });
+    }
+    aiInst = aiMod.getAI(aiApp,{backend:new aiMod.GoogleAIBackend()});
+    aiGetModel = aiMod.getGenerativeModel;
+  })();
+  aiInitP.catch(()=>{ aiInitP=null; });
+  return aiInitP;
+}
+window.aiWarm = () => { aiInit().catch(()=>{}); };
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('AI timed out — showing quick suggestions instead')),ms))]);
+window.aiAsk = async (query, cats) => {
+  const key = query.trim().toLowerCase().slice(0,200);
+  if(aiCache[key]) return aiCache[key];                 // instant for repeated questions
+  if(Date.now()-lastAi < 1200) throw new Error('too-fast');
+  lastAi = Date.now();
+  await aiInit();
+  const prompt = `Village sharing app, India. User may write English/Tamil/Hindi.
+Categories: ${cats.join(' | ')}
+Need: "${query.slice(0,200)}"
+JSON only: {"categories":["max 5 exact names from list"],"answer":"one short friendly sentence in the user's language"}`;
+  const order = aiGoodModel ? [aiGoodModel, ...AI_MODELS.filter(m=>m!==aiGoodModel)] : AI_MODELS;
+  let lastErr = null;
+  for(const name of order){
+    try{
+      const model = aiGetModel(aiInst,{model:name, generationConfig:{responseMimeType:"application/json", maxOutputTokens:160, temperature:0.2}});
+      const r = await withTimeout(model.generateContent(prompt), 9000);
+      const j = JSON.parse(r.response.text());
+      const ok = new Set(cats);
+      const out = {
+        categories: (Array.isArray(j.categories)?j.categories:[]).filter(c=>ok.has(c)).slice(0,5),
+        answer: String(j.answer||'').slice(0,300)
+      };
+      aiGoodModel = name; aiSaveCache(key,out);
+      return out;
+    }catch(e){
+      lastErr = e; console.error('AI model '+name+' failed', e);
+      const m = String(e && (e.message||e)).toLowerCase();
+      if(!(m.includes('not found') || m.includes('404') || m.includes('not supported') || m.includes('no longer available'))) break;
+    }
+  }
+  throw lastErr || new Error('AI failed');
+};
+setTimeout(()=>{ try{ window.aiWarm(); }catch(e){} }, 2500);   // pre-load AI in the background
+
+/* ---- users directory (unique names) + private chats ---- */
+window.usersByName = {}; 
+let unsubUsers=null, unsubChats=null;
+const chatId = (a,b) => [a,b].sort().join('_');
+let knownChats = new Set();
+window.chatSend = async msg => {
+  const me = auth.currentUser, to = window.usersByName[msg.to];
+  if(!me) return false;
+  if(!to){ toast(msg.to+' has no account yet, so you cannot chat with them.'); return false; }
+  const m = {id:msg.id,from:msg.from,to:msg.to,fromUid:me.uid,text:msg.text,time:msg.time};
+  const id = chatId(me.uid,to), ref = doc(db,'chats',id);
+  try{
+    if(knownChats.has(id)) await updateDoc(ref,{messages:arrayUnion(m)});   // existing chat: only add the message
+    else await setDoc(ref,{participants:[me.uid,to].sort(), names:{[me.uid]:msg.from,[to]:msg.to}, messages:[m]});   // first message
+    return true;
+  }catch(e){ console.error('chat send', e); toast('Could not send message ('+(e.code||'error')+')'); return false; }
+};
+function startPrivate(){
+  const me = auth.currentUser; if(!me) return;
+  if(!unsubUsers) unsubUsers = onSnapshot(collection(db,'users'), snap => {
+    const m = {}; snap.forEach(d => { m[d.data().name] = d.id; }); window.usersByName = m;
+  });
+  if(!unsubChats) unsubChats = onSnapshot(query(collection(db,'chats'),where('participants','array-contains',me.uid)), snap => {
+    knownChats = new Set(snap.docs.map(d=>d.id));
+    const all = []; snap.forEach(d => (d.data().messages||[]).forEach(x => all.push({id:x.id,from:x.from,to:x.to,text:x.text,time:x.time})));
+    all.sort((a,b)=>a.time<b.time?-1:1);
+    if(notifReady){
+      const old = new Set(state.messages.map(x=>x.id));
+      all.filter(x=>!old.has(x.id) && x.to===state.profileName && x.from!==state.profileName)
+         .forEach(x=>notify('Message from '+x.from, x.text));
+    }
+    state.messages = all;
+    const a = document.activeElement;
+    if(state.profileName && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render();
+  }, e => console.error('chat listen', e));
+}
+function stopPrivate(){ if(unsubUsers){unsubUsers();unsubUsers=null;} if(unsubChats){unsubChats();unsubChats=null;} window.usersByName={}; knownChats=new Set(); }
+async function ensureUserDoc(){
+  const u = auth.currentUser; if(!u) return;
+  const name = u.displayName || u.email;
+  try{
+    const r = doc(db,'users',u.uid);
+    if(!(await getDoc(r)).exists()) await setDoc(r,{name, nameLower:name.toLowerCase(), email:u.email});
+    if(window.isAdmin()){   // remove old public chat history from the shared document
+      const f = await getDoc(doc(db,'shared','features'));
+      if(f.exists()){ const d = JSON.parse(f.data().value); if(d.messages){ delete d.messages; await setDoc(doc(db,'shared','features'),{value:JSON.stringify(d),by:u.uid,at:Date.now()}); } }
+    }
+  }catch(e){ console.error(e); }
+}
+
+/* One-time: move the old single big lists into one document per item (admin runs it) */
+async function migrateOld(){
+  const users = {};
+  (await getDocs(collection(db,'users'))).forEach(d => { users[d.data().name] = d.id; });
+  for(const col of ['resources','requests']){
+    const o = await getDoc(doc(db,'shared',col));
+    if(!o.exists()) continue;
+    let arr = []; try{ arr = JSON.parse(o.data().value); }catch(e){}
+    for(const it of arr){
+      it.ownerUid = users[it.ownerName] || '';
+      if(col === 'requests') it.requesterUid = users[it.requesterName] || '';
+      await setDoc(doc(db,col,it.id), it);
+    }
+    await deleteDoc(doc(db,'shared',col));
+  }
+}
+async function afterLogin(){
+  listen();
+  await ensureUserDoc();
+  startPrivate();
+  try{
+    if(window.isAdmin()) await migrateOld();
+    const old = await getDoc(doc(db,'shared','resources'));
+    const any = await getDocs(query(collection(db,'resources'),limit(1)));
+    if(!old.exists() && any.empty) seedIfEmpty();   // very first run only
+  }catch(e){ console.error(e); }
+}
+
+window.fbAuth = {
+  async signUp(name,email,pw){
+    const c = await createUserWithEmailAndPassword(auth,email,pw);
+    await updateProfile(c.user,{displayName:name});
+    const taken = await getDocs(query(collection(db,'users'),where('nameLower','==',name.trim().toLowerCase())));
+    if(!taken.empty){ await deleteUser(c.user); throw Object.assign(new Error('name-taken'),{code:'name-taken'}); }
+    await setDoc(doc(db,'users',c.user.uid),{name:name.trim(), nameLower:name.trim().toLowerCase(), email});
+  },
+  reset:(email) => sendPasswordResetEmail(auth,email),
+  signIn:(email,pw) => signInWithEmailAndPassword(auth,email,pw),
+  signOut:() => signOut(auth)
+};
+
+let first = true;
+onAuthStateChanged(auth, async u => {
+  if(first){
+    first = false;
+    if(u) await Promise.race([afterLogin(), new Promise(r=>setTimeout(r,10000))]);
+    window._fbOk = true;
+    window._fbResolve();
+    return;
+  }
+  if(u){
+    state.profileName = u.displayName || u.email;
+    state.favorites = await loadFavorites();
+    await afterLogin();
+  }else{
+    if(unsub){ unsub(); unsub = null; }
+    unsubCols.forEach(f=>f()); unsubCols = [];
+    stopPrivate(); state.messages = [];
+    state.profileName = null;
+  }
+  render();
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* =========================================================
+   THE COMMONS — Community Resource Sharing (demo application)
+   Persistence: window.storage (shared=true acts as the shared
+   community database; shared=false stores local device identity)
+   ========================================================= */
+
+const CATEGORIES = [
+  {name:'Ladder', emoji:'🪜'},
+  {name:'Wheelchair', emoji:'🦽'},
+  {name:'Agricultural Tools', emoji:'🚜'},
+  {name:'Water Pump', emoji:'🚰'},
+  {name:'Bicycle', emoji:'🚲'},
+  {name:'Books', emoji:'📚'},
+  {name:'Tables & Chairs', emoji:'🪑'},
+  {name:'Medical Equipment', emoji:'🩺'},
+  {name:'School Supplies', emoji:'🎒'},
+  {name:'Construction Tools', emoji:'🧱'},
+  {name:'Electric Tools', emoji:'🔌'},
+  {name:'Generators', emoji:'⚡'},
+  {name:'Event & Wedding Items', emoji:'🎪'},
+  {name:'Fencing Tools', emoji:'🚧'},
+  {name:'Painting Tools', emoji:'🎨'},
+  {name:'Plumbing Tools', emoji:'🔧'},
+  {name:'Cleaning Equipment', emoji:'🧹'},
+  {name:'Farming Machines', emoji:'🌾'},
+  {name:'Sound & Lighting', emoji:'🔊'},
+  {name:'Cooking & Catering', emoji:'🍲'},
+  {name:'Party Decor', emoji:'🎈'},
+  {name:'Other', emoji:'📦'},
+];
+const CONDITIONS = ['New','Good','Fair','Worn but usable'];
+
+let state = {
+  profileName: null,
+  view: 'browse',
+  resources: [],
+  requests: [],
+  search: '',
+  category: 'All',
+  modalResource: null,
+  modalService: null,
+  nameDraft: '',
+  loading: true,
+  favorites: [],
+  showFavoritesOnly: false,
+  sort: 'newest',
+  editingId: null,
+  _formCategory: null,
+  _formImage: null,
+  serviceType: 'All',
+  location: null,
+  locAddress: '',
+  myAddress: (()=>{ try{ return localStorage.getItem('commons:myaddr')||''; }catch(e){ return ''; } })(),
+  aiQuery: '',
+  aiResult: null,
+  aiBusy: false,
+  registeredWorkers: [],
+  registerSkill: null,
+  workerRequests: [],
+  messages: [],
+  currentChat: null,
+  logistics: [],
+  reviews: [],
+  verified: [],
+};
+
+const $ = sel => document.querySelector(sel);
+const root = () => document.getElementById('root');
+const esc = s => (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const catEmoji = name => (CATEGORIES.find(c=>c.name===name)||{emoji:'📦'}).emoji;
+const initials = name => (name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const isRecent = date => date && (Date.now()-new Date(date).getTime()) < 7*86400000;
+const contactHref = value => { const raw=String(value||'').trim(); if(!raw) return ''; const digits=raw.replace(/[^0-9+]/g,''); if(digits.length>=10) return 'https://wa.me/'+digits.replace(/^\+/,''); return ''; };
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2400);
+}
+
+/* ---------------- storage ---------------- */
+async function loadProfile(){
+  try{
+    const r = await window.storage.get('profile:name', false);
+    return r ? r.value : null;
+  }catch(e){ return null; }
+}
+async function saveProfile(name){
+  try{ await window.storage.set('profile:name', name, false); }catch(e){}
+}
+async function loadFavorites(){
+  try{
+    const r = await window.storage.get('profile:favorites', false);
+    return r ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+async function saveFavorites(arr){
+  state.favorites = arr;
+  try{ await window.storage.set('profile:favorites', JSON.stringify(arr), false); }catch(e){}
+}
+async function loadShared(){
+  let resources = [], requests = [];
+  try{
+    const r = await window.storage.get('resources', true);
+    resources = r ? JSON.parse(r.value) : [];
+  }catch(e){ resources = []; }
+  try{
+    const r = await window.storage.get('requests', true);
+    requests = r ? JSON.parse(r.value) : [];
+  }catch(e){ requests = []; }
+  return {resources, requests};
+}
+async function saveResources(arr){
+  state.resources = arr;
+  try{ await window.storage.set('resources', JSON.stringify(arr), true); }catch(e){ toast('Could not save — try again'); }
+}
+async function saveRequests(arr){
+  state.requests = arr;
+  try{ await window.storage.set('requests', JSON.stringify(arr), true); }catch(e){ toast('Could not save — try again'); }
+}
+
+
+const SERVICE_TYPES = [
+  {name:'Painter', emoji:'🎨', rate:650, unit:'day'},
+  {name:'Electrician', emoji:'⚡', rate:800, unit:'day'},
+  {name:'Fencing Worker', emoji:'🚧', rate:750, unit:'day'},
+  {name:'Plumber', emoji:'🔧', rate:750, unit:'day'},
+  {name:'Carpenter', emoji:'🪚', rate:900, unit:'day'},
+  {name:'Welder', emoji:'🧑‍🏭', rate:1000, unit:'day'},
+  {name:'Mason', emoji:'🧱', rate:850, unit:'day'},
+  {name:'Cleaning Worker', emoji:'🧹', rate:500, unit:'day'},
+  {name:'Event Helper', emoji:'🎪', rate:600, unit:'day'},
+  {name:'Generator Operator', emoji:'⚡', rate:900, unit:'day'},
+  {name:'Plaster Worker', emoji:'🧱', rate:800, unit:'day'},
+  {name:'Tile Worker', emoji:'◼️', rate:850, unit:'day'},
+  {name:'Roofer', emoji:'🏠', rate:1000, unit:'day'},
+  {name:'Gardener', emoji:'🌱', rate:550, unit:'day'},
+  {name:'Farm Labourer', emoji:'🌾', rate:650, unit:'day'},
+  {name:'Tractor Operator', emoji:'🚜', rate:1100, unit:'day'},
+  {name:'AC Technician', emoji:'❄️', rate:950, unit:'day'},
+  {name:'CCTV Technician', emoji:'📹', rate:900, unit:'day'},
+  {name:'Appliance Repair Worker', emoji:'🛠️', rate:800, unit:'day'},
+  {name:'Driver / Transport Helper', emoji:'🚚', rate:850, unit:'day'},
+];
+
+const OCCASIONAL_ITEMS = [
+  {name:'5 KVA Generator', category:'Generators', description:'Generator suitable for weddings, functions and temporary power backup.', condition:'Good', rate:1800, rateUnit:'day'},
+  {name:'10 KVA Generator', category:'Generators', description:'Higher-capacity generator for marriage halls and large functions.', condition:'Good', rate:3000, rateUnit:'day'},
+  {name:'Wedding Chairs (100)', category:'Event & Wedding Items', description:'Stackable chairs for marriages, meetings and community functions.', condition:'Good', rate:1200, rateUnit:'event'},
+  {name:'Folding Tables (10)', category:'Event & Wedding Items', description:'Portable tables for functions, catering and exhibitions.', condition:'Good', rate:1000, rateUnit:'event'},
+  {name:'Party Sound System', category:'Sound & Lighting', description:'Speakers and mixer for small functions and celebrations.', condition:'Good', rate:2200, rateUnit:'event'},
+  {name:'LED Function Lights', category:'Sound & Lighting', description:'Decorative and utility lighting for events.', condition:'Good', rate:1500, rateUnit:'event'},
+  {name:'Cooking Vessel Set', category:'Cooking & Catering', description:'Large vessels for marriage and community cooking.', condition:'Good', rate:1000, rateUnit:'event'},
+  {name:'Wedding Decoration Set', category:'Party Decor', description:'Reusable backdrop and decoration items for functions.', condition:'Good', rate:1800, rateUnit:'event'},
+  {name:'Pressure Washer', category:'Cleaning Equipment', description:'Useful for occasional deep cleaning of homes, halls and vehicles.', condition:'Good', rate:700, rateUnit:'day'},
+  {name:'20 KVA Generator', category:'Generators', description:'Heavy-duty backup power for large community events and halls.', condition:'Good', rate:4500, rateUnit:'event'},
+  {name:'Plastic Chairs (200)', category:'Event & Wedding Items', description:'Large stackable chair set for village meetings and functions.', condition:'Good', rate:2200, rateUnit:'event'},
+  {name:'Dining Tables (20)', category:'Tables & Chairs', description:'Foldable dining tables for community meals and functions.', condition:'Good', rate:1800, rateUnit:'event'},
+  {name:'Commercial Gas Stove Set', category:'Cooking & Catering', description:'Large cooking stove setup for temporary community kitchens.', condition:'Good', rate:1600, rateUnit:'event'},
+  {name:'Large Cooking Vessel Set', category:'Cooking & Catering', description:'Extra-large vessels for feeding large groups at events.', condition:'Good', rate:1800, rateUnit:'event'},
+  {name:'Projector + Screen', category:'Sound & Lighting', description:'Portable projector and screen for meetings, classes and events.', condition:'Good', rate:1200, rateUnit:'event'},
+  {name:'Microphone Set', category:'Sound & Lighting', description:'Wireless microphones and small mixer for announcements and programs.', condition:'Good', rate:900, rateUnit:'event'},
+  {name:'Decorative Canopy Set', category:'Party Decor', description:'Reusable canopy and fabric decoration for outdoor functions.', condition:'Good', rate:2500, rateUnit:'event'},
+  {name:'Community Cleaning Kit', category:'Cleaning Equipment', description:'Mops, buckets, brushes and other equipment for one-day cleanups.', condition:'Good', rate:500, rateUnit:'day'},
+  {name:'Portable Water Tank (1000L)', category:'Water Pump', description:'Temporary water storage for events, worksites and community needs.', condition:'Good', rate:900, rateUnit:'day'},
+  {name:'Wheelchair Ramp', category:'Medical Equipment', description:'Portable access ramp for temporary use at homes and community events.', condition:'Good', rate:600, rateUnit:'day'},
+];
+
+function serviceCard(s){
+  const distance = s.distanceKm != null ? ` · ${s.distanceKm.toFixed(1)} km away` : '';
+  return `<div class="card service-card">
+    <div class="top-row"><div><div class="emoji">${s.emoji}</div><h3>${esc(s.name)}</h3><div class="cat">Service worker</div></div>
+    <span class="stamp available">Available</span></div>
+    <div class="desc">${esc(s.description || 'Local skilled worker')}${distance}</div>
+    <div class="meta-line"><span>Rate: <strong>₹${Number(s.rate||0).toLocaleString('en-IN')}/${esc(s.unit||'day')}</strong></span><span>Travel: ₹${Number(s.travelRate||0).toLocaleString('en-IN')}/km</span></div>
+    <div class="actions"><button class="btn-small" onclick="actions.openService('${esc(s.id)}')">Request worker</button>${s.workLocation?`<button class="btn-outline" onclick="actions.openMap(${JSON.stringify(s.workLocation)},'Worker location')">🗺 Directions</button>`:''}</div>
+  </div>`;
+}
+
+const AI_KEYWORDS = [
+  [['wedding','marriage','function','party','reception','celebration','birthday','festival','event','hall','kalyanam','shaadi','திருமணம்','கல்யாணம்','விழா','शादी','विवाह','समारोह','200 people','100 people','guests'],
+    ['Event & Wedding Items','Tables & Chairs','Sound & Lighting','Party Decor','Cooking & Catering','Generators']],
+  [['paint','painting','whitewash','colour','color','wall','பெயிண்ட்','வண்ணம்','पेंट','रंग'],['Painter','Painting Tools','Ladder']],
+  [['electric','wiring','light','current','power cut','current kuthu','மின்','வயரிங்','बिजली'],['Electrician','Electric Tools','Generators']],
+  [['fence','fencing','boundary','வேலி','बाड़'],['Fencing Worker','Fencing Tools']],
+  [['water','pump','tap','pipe','leak','plumb','tank','தண்ணீர்','குழாய்','पानी','पंप','नल'],['Plumber','Water Pump']],
+  [['repair','fix','broken','carpent','wood','door','window','weld','gate','பழுது','मरम्मत'],['Carpenter','Welder','Electrician','Plumber']],
+  [['farm','field','crop','harvest','plough','tractor','irrigat','விவசாய','வயல்','खेत','किसान','खेती'],['Agricultural Tools','Farming Machines','Water Pump']],
+  [['clean','sweep','wash','dust','சுத்த','सफाई'],['Cleaning Worker','Cleaning Equipment']],
+  [['generator','inverter','backup','ஜெனரேட்டர்','जनरेटर'],['Generators','Electric Tools']],
+  [['tomorrow','urgent','today','immediately'],['Generators','Painter','Electrician','Plumber']],
+  [['roof','height','climb','ladder','ஏணி','सीढ़ी'],['Ladder','Painting Tools']],
+  [['table','chair','seat','நாற்காலி','கதிரை','कुर्सी','मेज़'],['Tables & Chairs','Event & Wedding Items']],
+  [['cook','food','catering','kitchen','biryani','சமையல்','खाना','रसोई'],['Cooking & Catering']],
+  [['sound','speaker','mic','dj','lighting','ஒலி','साउंड'],['Sound & Lighting']],
+];
+function aiRecommendations(query){
+  const q = (query || '').toLowerCase().trim();
+  if(q.length < 2) return [];
+  const valid = new Set([...CATEGORIES.map(c=>c.name), ...SERVICE_TYPES.map(x=>x.name)]);
+  const score = new Map();
+  const add=(name,w)=>{ if(valid.has(name)) score.set(name,(score.get(name)||0)+w); };
+  for(const [words, picks] of AI_KEYWORDS){
+    let hit=0; for(const w of words) if(q.includes(w)) hit++;
+    if(hit) picks.forEach((c,i)=>add(c, hit*10 - i));
+  }
+  // direct matches against category / service names (e.g. "ladder", "pump")
+  const tokens = q.split(/[^a-z0-9\u0900-\u097F\u0B80-\u0BFF&]+/).filter(t=>t.length>=3);
+  for(const name of valid){
+    const n=name.toLowerCase();
+    if(q.includes(n)) add(name,30);
+    else if(tokens.some(t=>n.includes(t))) add(name,12);
+  }
+  return [...score.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+}
+
+function seedIfEmpty(){
+  if(state.resources.length) return;
+  const sample = [
+    {id:genId(), name:'Aluminium Step Ladder (8ft)', category:'Ladder', description:'Sturdy 8-foot ladder, great for roof and painting work.', condition:'Good', ownerName:'Rajan K.', contact:'rajan.k@example.com', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-9*86400000).toISOString()},
+    {id:genId(), name:'Manual Wheelchair', category:'Wheelchair', description:'Foldable wheelchair, lightly used, easy to fold into a car boot.', condition:'Good', ownerName:'Meena S.', contact:'9876543210', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-7*86400000).toISOString()},
+    {id:genId(), name:'Diesel Water Pump', category:'Water Pump', description:'2HP pump, useful for irrigation during dry spells.', condition:'Fair', ownerName:'Suresh P.', contact:'suresh.p@example.com', status:'borrowed', borrowedBy:'Anita R.', dateAdded:new Date(Date.now()-14*86400000).toISOString()},
+    {id:genId(), name:"Children's Story Book Set (20 books)", category:'Books', description:'Illustrated story books for ages 5–10, great for the school holidays.', condition:'Good', ownerName:'Latha V.', contact:'latha.v@example.com', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-3*86400000).toISOString()},
+    {id:genId(), name:'Cordless Drill Set', category:'Electric Tools', description:'18V drill with two batteries and a bit set.', condition:'New', ownerName:'Rajan K.', contact:'rajan.k@example.com', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-1*86400000).toISOString()},
+    {id:genId(), name:'Folding Tables (2) + Chairs (8)', category:'Tables & Chairs', description:'Good for community functions, weddings and study groups.', condition:'Good', ownerName:'Village Hall Committee', contact:'hall.committee@example.com', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-5*86400000).toISOString()},
+    {id:genId(), name:'Hand Sprayer (16L)', category:'Agricultural Tools', description:'Manual sprayer for garden and small farm use.', condition:'Good', ownerName:'Murugan S.', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-6*86400000).toISOString()},
+    {id:genId(), name:'Rotary Tiller', category:'Farming Machines', description:'Small tiller suitable for vegetable plots and garden preparation.', condition:'Good', ownerName:'Farmers Group', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-8*86400000).toISOString()},
+    {id:genId(), name:'Extension Cable 30m', category:'Electric Tools', description:'Heavy-duty extension cable for temporary work and events.', condition:'Good', ownerName:'Selvam R.', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-4*86400000).toISOString()},
+    {id:genId(), name:'Pipe Wrench Set', category:'Plumbing Tools', description:'Mixed-size pipe wrench set for household plumbing repairs.', condition:'Good', ownerName:'Arun K.', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-10*86400000).toISOString()},
+    {id:genId(), name:'Wall Painting Roller Kit', category:'Painting Tools', description:'Rollers, trays and extension handle for room painting.', condition:'Good', ownerName:'Kannan P.', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-11*86400000).toISOString()},
+    {id:genId(), name:'Safety Helmet Set (10)', category:'Construction Tools', description:'Reusable safety helmets for community construction work.', condition:'Good', ownerName:'Builders Association', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-12*86400000).toISOString()},
+    {id:genId(), name:'First Aid Kit — Community', category:'Medical Equipment', description:'General first-aid supplies for community programs and travel.', condition:'New', ownerName:'Community Health Group', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-13*86400000).toISOString()},
+    {id:genId(), name:'School Desk Set (10)', category:'School Supplies', description:'Student desks and chairs for temporary classes and study camps.', condition:'Good', ownerName:'School Support Group', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-15*86400000).toISOString()},
+    {id:genId(), name:'Bicycle Repair Stand', category:'Bicycle', description:'Basic stand and tools for community bicycle maintenance.', condition:'Good', ownerName:'Cycle Club', contact:'', status:'available', borrowedBy:null, dateAdded:new Date(Date.now()-16*86400000).toISOString()},
+    ...OCCASIONAL_ITEMS.map((x,i)=>({...x,id:genId(),ownerName:'Community Sharing Pool',contact:'community@example.com',status:'available',borrowedBy:null,dateAdded:new Date(Date.now()-(i+1)*86400000).toISOString(),shareable:true}))
+  ];
+  const req = [
+    {id:genId(), resourceId:sample[2].id, resourceName:sample[2].name, ownerName:sample[2].ownerName, requesterName:'Anita R.', message:'Need it for two days for the paddy field.', status:'approved', requestDate:new Date(Date.now()-2*86400000).toISOString()}
+  ];
+  saveResources(sample);
+  saveRequests(req);
+}
+
+/* ---------------- actions ---------------- */
+async function persistFeatures(){
+  try{
+    await window.storage.set('commons:features', JSON.stringify({
+      workerRequests: state.workerRequests,
+      logistics: state.logistics
+    }), true);
+  }catch(e){}
+}
+
+function authError(e){
+  const c=(e&&e.code)||'';
+  if(c.includes('name-taken')) return 'That name is already used. Please choose a different name.';
+  if(c.includes('invalid-email')) return 'That email address is not valid.';
+  if(c.includes('weak-password')) return 'Password must be at least 6 characters.';
+  if(c.includes('email-already-in-use')) return 'This email already has an account. Use Sign in.';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')) return 'Wrong email or password.';
+  if(c.includes('network')) return 'No internet connection.';
+  return 'Something went wrong. Please try again.';
+}
+function ratingOf(name){
+  const l = state.reviews.filter(x=>x.target===name);
+  return l.length ? {avg:(l.reduce((a,x)=>a+x.stars,0)/l.length), n:l.length} : null;
+}
+function trustBadge(name){
+  const r = ratingOf(name), v = state.verified.includes(name);
+  return (v?'<span title="Verified by admin" style="color:var(--success);font-weight:700">✓ Verified</span> ':'') +
+         (r?'<span style="color:var(--warning);font-weight:700">★ '+r.avg.toFixed(1)+'</span> <span style="color:var(--muted)">('+r.n+')</span>':'<span style="color:var(--muted)">No ratings yet</span>');
+}
+window.actions = {
+  async signIn(){
+    const m=$('#authMsg'); m.textContent='';
+    try{ await window.fbAuth.signIn($('#authEmail').value.trim(), $('#authPass').value); }
+    catch(e){ m.textContent = authError(e); }
+  },
+  async signUp(){
+    const m=$('#authMsg'); m.textContent='';
+    const name=$('#authName').value.trim();
+    if(!name){ m.textContent='Please enter your name to create an account.'; return; }
+    try{ await window.fbAuth.signUp(name,$('#authEmail').value.trim(),$('#authPass').value); state.profileName=name; render(); }
+    catch(e){ m.textContent = authError(e); }
+  },
+  async forgot(){
+    const m=$('#authMsg'), e=$('#authEmail').value.trim();
+    if(!e){ m.style.color='var(--danger)'; m.textContent='Type your email above first.'; return; }
+    try{ await window.fbAuth.reset(e); m.style.color='var(--success)'; m.textContent='Password reset email sent. Check your inbox and spam.'; }
+    catch(x){ m.style.color='var(--danger)'; m.textContent=authError(x); }
+  },
+  async enableNotifs(){
+    if(!('Notification' in window)){ toast('Notifications not supported here'); return; }
+    const p = await Notification.requestPermission();
+    toast(p==='granted' ? 'Notifications on' : 'Notifications blocked');
+  },
+  profile(){
+    const r = ratingOf(state.profileName), v = state.verified.includes(state.profileName);
+    alert('Name: '+state.profileName+'\nEmail: '+window.myEmail()+'\nRating: '+(r?r.avg.toFixed(1)+' ('+r.n+' reviews)':'none yet')+'\nVerified: '+(v?'Yes':'No')+(window.isAdmin()?'\nRole: Admin':''));
+  },
+  async rateOwner(id){
+    const r = state.resources.find(x=>x.id===id); if(!r) return;
+    if(r.ownerName===state.profileName){ toast('You cannot rate yourself'); return; }
+    const st = parseInt(prompt('Rate '+r.ownerName+' from 1 to 5 stars:'),10);
+    if(!(st>=1 && st<=5)){ toast('Enter a number from 1 to 5'); return; }
+    const text = (prompt('Short comment (optional):')||'').slice(0,200);
+    const list = state.reviews.filter(x=>!(x.target===r.ownerName && x.from===state.profileName));
+    list.push({id:genId(),target:r.ownerName,from:state.profileName,stars:st,text,time:new Date().toISOString()});
+    state.reviews = list;
+    try{ await window.storage.set('reviews',JSON.stringify(list),true); toast('Thanks for your review'); }catch(e){ toast('Could not save review'); }
+    render();
+  },
+  async toggleVerify(name){
+    if(!window.isAdmin()) return;
+    const l = state.verified.includes(name) ? state.verified.filter(n=>n!==name) : [...state.verified,name];
+    state.verified = l;
+    try{ await window.storage.set('verified',JSON.stringify(l),true); }catch(e){ toast('Only the admin can verify users'); }
+    render();
+  },
+  async switchUser(){ await window.fbAuth.signOut(); },
+  setView(v){ state.view = v; state.modalResource = null; if(v!=='add'){ state.editingId=null; state._formCategory=null; state._formImage=null; } render(); },
+  setSearch(v){ state.search = v; render(); },
+  setCategory(c){ state.category = c; render(); },
+  setSort(v){ state.sort = v; render(); },
+  setServiceType(v){ state.serviceType = v; render(); },
+  setAiQuery(v){
+    state.aiQuery = v; state.search = v; state.aiResult = null; render();
+    clearTimeout(window._aiT);
+    window._aiT = setTimeout(()=>{
+      const q=(state.aiQuery||'').trim();
+      if(q.length>=4 && !state.aiBusy && !state.aiResult && !aiRecommendations(q).length) actions.askAI(true);
+    }, 700);
+  },
+  async askAI(silent){
+    const q = (state.aiQuery||'').trim();
+    if(!q || state.aiBusy) return;
+    if(!window.aiAsk){ toast('AI is not ready yet'); return; }
+    state.aiBusy = true; render();
+    try{
+      const names = [...CATEGORIES.map(c=>c.name), ...SERVICE_TYPES.map(s=>s.name)];
+      state.aiResult = await window.aiAsk(q, names);
+    }catch(e){
+      console.error('AI', e); state.aiResult = null;
+      if(!silent) toast(String(e.message).includes('too-fast') ? 'Please wait a moment' : 'AI error: ' + String(e && (e.code || e.message) || e).replace(/\s+/g,' ').slice(0,160));
+    }
+    state.aiBusy = false; render();
+  },
+  applyRecommendation(cat){ state.category = cat; state.view='browse'; render(); },
+  useLocation(){ state.mapPos=null; startLiveLocation(true); },
+  saveCurrentAsAddress(){
+    if(!state.location){ toast('Turn on live location first'); return; }
+    state.myAddress = state.locAddress || `${state.location.lat.toFixed(6)}, ${state.location.lon.toFixed(6)}`;
+    try{ localStorage.setItem('commons:myaddr',state.myAddress); }catch(e){}
+    toast('Saved as your address');
+  },
+  fillAddressFromGPS(inputId){
+    if(!navigator.geolocation){ toast('Location is not supported on this device'); return; }
+    toast('Finding your address…');
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const lat=pos.coords.latitude, lon=pos.coords.longitude;
+      const input=document.getElementById(inputId); if(!input) return;
+      input.value=await reverseGeocode(lat,lon);
+      input.dataset.lat=lat; input.dataset.lon=lon;
+      toast('Current address added');
+    },()=>toast('Location permission was not granted'),{enableHighAccuracy:true,timeout:15000});
+  },
+  openService(id){
+    const base = SERVICE_TYPES.find(x=>x.name===id);
+    const registered = state.registeredWorkers.find(x=>x.id===id);
+    const s = registered
+      ? {...registered, name:registered.skill+' — '+registered.name, emoji:'👷', unit:'day', travelRate:8}
+      : base;
+    if(!s) return;
+    state.modalService=s; render();
+  },
+  closeService(){ state.modalService=null; render(); },
+  requestService(){
+    const s=state.modalService;
+    const days=Math.max(1,Number($('#svcDays')?.value||1));
+    const km=Math.max(0,Number($('#svcKm')?.value||0));
+    const travelRate=Math.max(0,Number($('#svcTravelRate')?.value||8));
+    const total=(Number(s.rate)*days)+(km*travelRate);
+    state.requests=[...state.requests,{id:genId(),type:'service',serviceName:s.name,requesterName:state.profileName,status:'pending',days,km,travelRate,total,requestDate:new Date().toISOString()}];
+    saveRequests(state.requests);
+    state.modalService=null;
+    toast(`Worker request sent · estimated ₹${total.toLocaleString('en-IN')}`);
+    render();
+  },
+  requestWorker(s){
+    const days=Math.max(1,Number(prompt('How many days?',1))||1);
+    const location=prompt('Worker job location / address (you can paste coordinates)','')||'To be confirmed';
+    const travelKm=Math.max(0,Number(prompt('Travel distance (km)',0))||0);
+    const travelRate=Math.max(0,Number(prompt('Travel charge per km (₹)',8))||0);
+    state.workerRequests.unshift({
+      id:genId(), requester:state.profileName, service:s.name, rate:Number(s.rate)||0,
+      days, location, travelKm, travelRate,
+      total:days*(Number(s.rate)||0)+travelKm*travelRate,
+      status:'pending', createdAt:new Date().toISOString()
+    });
+    persistFeatures(); toast('Worker request submitted'); state.view='requests'; render();
+  },
+  openChat(n){ state.currentChat=n; state.view='messages'; render(); },
+  sendChat(){
+    const x=$('#chatInput');
+    if(!x?.value.trim() || !state.currentChat) return;
+    const msg={id:genId(),from:state.profileName,to:state.currentChat,text:x.value.trim().slice(0,1000),time:new Date().toISOString()};
+    window.chatSend(msg).then(ok=>{ if(ok){ state.messages.push(msg); } render(); });
+  },
+  createCourier(name,direction){
+    const pickup=$('#courierPickup')?.value.trim() || prompt('Pickup location','') || '';
+    const drop=$('#courierDrop')?.value.trim() || prompt('Delivery location','') || '';
+    const fee=Number($('#courierFee')?.value || prompt('Courier charge (₹)',100) || 0);
+    if(!pickup || !drop){ toast('Please provide pickup and delivery locations'); return; }
+    state.logistics.unshift({id:genId(),item:name,direction,pickup,drop,fee,status:'Requested',user:state.profileName,createdAt:new Date().toISOString()});
+    persistFeatures(); toast('Courier request created'); state.view='logistics'; render();
+  },
+  openMap(location, label='Location'){
+    if(!location){ toast('No location has been added yet'); return; }
+    const value = typeof location === 'string' ? location : `${location.lat},${location.lon}`;
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(value)}&travelmode=driving`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  },
+  openContact(contact){ const href=contactHref(contact); if(href) window.open(href,'_blank','noopener,noreferrer'); else actions.openChat(String(contact||'Community member')); },
+  setCurrentLocationField(inputId){
+    if(!navigator.geolocation){ toast('Location is not supported on this device'); return; }
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const input=document.getElementById(inputId);
+      if(input) input.value=`${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+      toast('Current location added');
+    },()=>toast('Location permission was not granted'));
+  },
+  mapSearchUrl(location){
+    if(!location) return '#';
+    const value=typeof location==='string'?location:`${location.lat},${location.lon}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`;
+  },
+  setRegisterSkill(v){ state.registerSkill=v; render(); },
+  async registerServiceWorker(){
+    const name=$('#workerName')?.value.trim();
+    const phone=$('#workerPhone')?.value.trim();
+    const skill=state.registerSkill || $('#workerSkill')?.value;
+    const experience=Math.max(0,Number($('#workerExperience')?.value||0));
+    const rate=Math.max(0,Number($('#workerRate')?.value||0));
+    const area=$('#workerArea')?.value.trim();
+    const workLocation=$('#workerLocation')?.value.trim();
+    const availability=$('#workerAvailability')?.value;
+    const transport=$('#workerTransport')?.value;
+    const about=$('#workerAbout')?.value.trim();
+    if(!name||!phone||!skill||!rate||!area||!workLocation){ toast('Please complete the required worker details'); return; }
+    const worker={id:genId(),name,phone,skill,experience,rate,unit:'day',area,workLocation,availability,transport,about,registeredBy:state.profileName,status:'available',createdAt:new Date().toISOString()};
+    state.registeredWorkers=[worker,...state.registeredWorkers];
+    try{ await window.storage.set('serviceWorkers',JSON.stringify(state.registeredWorkers),true); }catch(e){}
+    state.registerSkill=null;
+    toast('Service worker registration submitted');
+    state.view='browse';
+    render();
+  },
+  unregisterServiceWorker(id){
+    if(!confirm('Remove this service worker registration?')) return;
+    state.registeredWorkers=state.registeredWorkers.filter(w=>w.id!==id);
+    window.storage.set('serviceWorkers',JSON.stringify(state.registeredWorkers),true).catch(()=>{});
+    render();
+  },
+  async toggleFavorite(id){
+    const has = state.favorites.includes(id);
+    const arr = has ? state.favorites.filter(f=>f!==id) : [...state.favorites, id];
+    await saveFavorites(arr);
+    render();
+  },
+  toggleFavoritesOnly(){ state.showFavoritesOnly = !state.showFavoritesOnly; render(); },
+  editResource(id){
+    const r = state.resources.find(x=>x.id===id);
+    if(!r) return;
+    state.editingId = id;
+    state._formCategory = r.category;
+    state._formImage = r.image || null;
+    state.view = 'add';
+    render();
+  },
+  onPhotoSelected(input){
+    const file = input.files && input.files[0];
+    if(!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const max = 640, k = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      state._formImage = c.toDataURL('image/jpeg',0.6);
+      URL.revokeObjectURL(img.src); render();
+    };
+    img.onerror = () => toast('Could not read that photo');
+    img.src = URL.createObjectURL(file);
+  },
+  clearPhoto(){ state._formImage = null; render(); },
+  exportCSV(){
+    const rows = [['Name','Category','Condition','Owner','Status','Borrowed By','Date Added']];
+    state.resources.forEach(r => rows.push([r.name, r.category, r.condition||'', r.ownerName, r.status, r.borrowedBy||'', r.dateAdded]));
+    const csv = rows.map(row => row.map(v => '"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'the-commons-resources.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  },
+  openRequest(id){ state.modalResource = state.resources.find(r=>r.id===id); render(); },
+  closeModal(){ state.modalResource = null; render(); },
+  async sendRequest(){
+    const res = state.modalResource;
+    const msg = $('#reqMsg') ? $('#reqMsg').value.trim() : '';
+    const due = $('#reqDue') ? $('#reqDue').value : '';
+    const addrEl = $('#reqAddr');
+    const senderAddress = addrEl ? addrEl.value.trim() : '';
+    const senderCoords = (addrEl && addrEl.dataset.lat) ? {lat:+addrEl.dataset.lat, lon:+addrEl.dataset.lon} : null;
+    if(senderAddress){ state.myAddress = senderAddress; try{ localStorage.setItem('commons:myaddr',senderAddress); }catch(e){} }
+    const reqs = [...state.requests, {
+      id:genId(), resourceId:res.id, resourceName:res.name, ownerName:res.ownerName,
+      requesterName:state.profileName, requesterUid:window.currentUserUid(),
+      ownerUid:res.ownerUid || window.usersByName?.[res.ownerName] || '',
+      message:msg, status:'pending', requestDate:new Date().toISOString(),
+      dueDate: due || null,
+      senderAddress, senderCoords,
+      courier: $('#reqCourier') ? $('#reqCourier').value : 'self',
+      courierFee: Number($('#reqCourierFee')?.value || 0)
+    }];
+    await saveRequests(reqs);
+    state.modalResource = null;
+    toast('Request sent to ' + res.ownerName);
+    render();
+  },
+  async approve(reqId){
+    const reqs = state.requests.map(r => r.id===reqId ? {...r, status:'approved'} : r);
+    const target = reqs.find(r=>r.id===reqId);
+    const resArr = state.resources.map(r => r.id===target.resourceId ? {...r, status:'borrowed', borrowedBy:target.requesterName} : r);
+    await saveRequests(reqs);
+    await saveResources(resArr);
+    toast('Request approved');
+    render();
+  },
+  async decline(reqId){
+    const reqs = state.requests.map(r => r.id===reqId ? {...r, status:'declined'} : r);
+    await saveRequests(reqs);
+    toast('Request declined');
+    render();
+  },
+  async markReturned(reqId){
+    const req = state.requests.find(r=>r.id===reqId);
+    const reqs = state.requests.map(r => r.id===reqId ? {...r, status:'returned'} : r);
+    const resArr = state.resources.map(r => r.id===req.resourceId ? {...r, status:'available', borrowedBy:null} : r);
+    await saveRequests(reqs);
+    await saveResources(resArr);
+    toast('Marked as returned — thank you!');
+    render();
+  },
+  async removeResource(id){
+    if(!confirm('Remove this resource from the Commons?')) return;
+    const resArr = state.resources.filter(r=>r.id!==id);
+    await saveResources(resArr);
+    toast('Resource removed');
+    render();
+  },
+  selectCatOpt(name){
+    state._formCategory = name;
+    render();
+  },
+  async submitResource(ev){
+    ev.preventDefault();
+    const name = $('#f_name').value.trim();
+    const category = state._formCategory || 'Other';
+    const description = $('#f_desc').value.trim();
+    const condition = $('#f_cond').value;
+    const contact = $('#f_contact').value.trim();
+    const location = $('#f_location').value.trim();
+    const image = state._formImage || null;
+    if(!location){ toast('Please add the item location'); return; }
+    if(!name){ toast('Please enter a resource name'); return; }
+
+    if(state.editingId){
+      const arr = state.resources.map(r => r.id===state.editingId
+        ? {...r, name, category, description, condition, contact, location, image}
+        : r);
+      await saveResources(arr);
+      toast('Resource updated');
+    } else {
+      const item = {id:genId(), name, category, description, condition, contact, location, image,
+        ownerName: state.profileName, status:'available', borrowedBy:null, dateAdded:new Date().toISOString()};
+      const arr = [item, ...state.resources];
+      await saveResources(arr);
+      toast('Resource added to the Commons');
+    }
+    state._formCategory = null;
+    state._formImage = null;
+    state.editingId = null;
+    state.view = 'browse';
+    render();
+  }
+};
+
+/* ---------------- render helpers ---------------- */
+function header(){
+  if(!state.profileName) return '';
+  return `<div class="topbar"><div class="brand"><div class="brand-mark">C</div><div class="brand-text"><h1>The Commons</h1><div class="tagline">Community resources · workers · lending · delivery</div></div></div><div class="userchip"><div class="av">${esc(initials(state.profileName))}</div><strong>${esc(state.profileName)}</strong><button class="switch" onclick="actions.profile()">profile</button><button class="switch" onclick="actions.enableNotifs()">🔔</button><button class="switch" onclick="actions.switchUser()">sign out</button></div></div><div class="tabs">${tabBtn('browse','Resources')}${tabBtn('workers','Workers')}${tabBtn('map','Map')}${tabBtn('requests','Requests')}${tabBtn('messages','Chat')}${tabBtn('logistics','Logistics')}${tabBtn('add','Share')}${tabBtn('registerWorker','Register as Service Worker')}${tabBtn('activity','Activity')}${tabBtn('dashboard','Overview')}</div>`;
+}
+function tabBtn(id,label){
+  return `<button class="${state.view===id?'active':''}" onclick="actions.setView('${id}')">${label}</button>`;
+}
+
+function gateView(){
+  return `<div class="gate"><div class="brand-mark">C</div><h2>Welcome to The Commons</h2><p>Share useful things, find local workers, chat and arrange delivery. Create a free account or sign in.</p>
+  <input id="authName" type="text" placeholder="Your name (only for new accounts)">
+  <input id="authEmail" type="email" placeholder="Email">
+  <input id="authPass" type="password" placeholder="Password (min 6 characters)" onkeydown="if(event.key==='Enter') actions.signIn()">
+  <div id="authMsg" style="color:var(--danger);font-size:13px;min-height:18px"></div>
+  <div style="display:flex;gap:8px;justify-content:center"><button class="btn-primary" onclick="actions.signIn()">Sign in</button><button class="btn-outline" onclick="actions.signUp()">Create account</button></div><div style="margin-top:12px"><button class="switch" onclick="actions.forgot()">Forgot password?</button></div></div>`;
+}
+
+function resourceCard(r){
+  const isOwner = r.ownerName === state.profileName;
+  const isAvailable = r.status==='available';
+  const isFav = state.favorites.includes(r.id);
+  let btn;
+  if(isOwner || window.isAdmin()){
+    btn = `<button class="btn-small" onclick="actions.editResource('${r.id}')">Edit</button><button class="btn-ghost" onclick="actions.removeResource('${r.id}')">Remove</button>`;
+  } else if(isAvailable){
+    btn = `<button class="btn-small" onclick="actions.openRequest('${r.id}')">Request to borrow</button>`;
+  } else {
+    btn = `<button class="btn-small" disabled>Currently on loan</button>`;
+  }
+  if(!isOwner){
+    btn += `<button class="btn-ghost" onclick="actions.rateOwner('${r.id}')">⭐ Rate owner</button>`;
+    if(window.isAdmin()) btn += `<button class="btn-ghost" onclick="actions.toggleVerify('${esc(r.ownerName).replace(/'/g,'')}')">${state.verified.includes(r.ownerName)?'Unverify':'✓ Verify'}</button>`;
+  }
+  const thumb = r.image
+    ? `<img src="${r.image}" alt="${esc(r.name)}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;">`
+    : `<div class="emoji">${catEmoji(r.category)}</div>`;
+  return `
+  <div class="card">
+    <button onclick="actions.toggleFavorite('${r.id}')" title="${isFav?'Remove from favorites':'Save to favorites'}"
+      style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:18px;cursor:pointer;color:${isFav?'var(--accent)':'var(--line)'};">★</button>
+    <div class="top-row">
+      <div style="flex:1;">
+        ${thumb}
+        <h3>${esc(r.name)}</h3>
+        <div class="cat">${esc(r.category)}</div>
+        <div class="cat">by ${esc(r.ownerName)} · ${trustBadge(r.ownerName)}</div>
+      </div>
+      <span class="stamp ${isAvailable?'available':'loan'}">${isAvailable?'Available':'On loan'}</span>
+    </div>
+    <div class="desc">${esc(r.description)||'No description provided.'}</div>
+    <div class="meta-line">
+      <span>Owner: <strong>${esc(r.ownerName)}</strong></span>
+      <span>Condition: ${esc(r.condition||'—')}</span>
+    </div>
+    <div class="location-line">📍 ${esc(r.location||'Location not added')}</div>
+    <div class="actions">${btn}<button class="btn-outline" onclick="actions.openChat('${esc(r.ownerName)}')">Chat</button><button class="btn-outline" onclick="actions.createCourier('${esc(r.name)}','Borrower → Lender')">🚚 Courier</button>${r.location?`<button class="btn-outline" onclick="actions.openMap(${JSON.stringify(r.location)},'Item location')">🗺 Directions</button>`:''}${contactHref(r.contact)?`<button class="btn-outline" onclick="actions.openContact(${JSON.stringify(r.contact)})">💬 Contact</button>`:''}</div>
+  </div>`;
+}
+
+function browseView(){
+  const term = state.search.toLowerCase();
+  let list = state.resources.filter(r =>
+    !r.shareable &&
+    (state.category==='All' || r.category===state.category) &&
+    (!state.showFavoritesOnly || state.favorites.includes(r.id)) &&
+    (r.name.toLowerCase().includes(term) || r.description.toLowerCase().includes(term) || r.ownerName.toLowerCase().includes(term))
+  );
+  if(state.sort==='newest') list = [...list].sort((a,b)=> new Date(b.dateAdded)-new Date(a.dateAdded));
+  else if(state.sort==='oldest') list = [...list].sort((a,b)=> new Date(a.dateAdded)-new Date(b.dateAdded));
+  else if(state.sort==='name') list = [...list].sort((a,b)=> a.name.localeCompare(b.name));
+
+  const chips = ['All', ...CATEGORIES.map(c=>c.name)];
+  const recommendations = (state.aiResult && state.aiResult.categories.length) ? state.aiResult.categories : aiRecommendations(state.aiQuery);
+  const baseWorkers = SERVICE_TYPES.filter(s=>state.serviceType==='All'||s.name===state.serviceType).map(s=>({...s,id:s.name,travelRate:8}));
+  const registered = state.registeredWorkers
+    .filter(w=>state.serviceType==='All'||w.skill===state.serviceType)
+    .map(w=>({...w,id:w.id,name:w.skill+' — '+w.name,emoji:'👷',description:w.about||'Registered community service worker',travelRate:8,unit:'day'}));
+  const workers = [...registered,...baseWorkers];
+  const occasional = state.resources.filter(r=>r.shareable && (state.category==='All'||r.category===state.category) && (!state.showFavoritesOnly||state.favorites.includes(r.id)) && (r.name.toLowerCase().includes(term)||r.description.toLowerCase().includes(term)));
+  return `
+    <div class="ai-bar">
+      <div class="ai-title">✨ AI Search & Recommendations</div>
+      <div class="ai-row">
+        <input placeholder="Tell me what you need, e.g. things for my daughter's wedding…" value="${esc(state.aiQuery)}" oninput="actions.setAiQuery(this.value)" onkeydown="if(event.key==='Enter') actions.askAI()">
+        <button class="btn-small" style="flex:0 0 auto;" onclick="actions.askAI()" ${state.aiBusy?'disabled':''}>${state.aiBusy?'Thinking…':'✨ Ask AI'}</button>
+        <button class="btn-small" style="flex:0 0 auto;" onclick="actions.useLocation()">📍 Use my location</button>
+      </div>
+      ${state.aiResult && state.aiResult.answer ? `<div style="margin-top:8px;font-size:14px">🤖 ${esc(state.aiResult.answer)}</div>` : ''}
+      ${recommendations.length ? `<div class="ai-suggestions">${recommendations.map(c=>`<button class="chip" onclick="actions.applyRecommendation('${c.replace(/'/g,"\\'")}')">${catEmoji(c)} ${esc(c)}</button>`).join('')}</div>` : ''}
+    </div>
+    <div class="controls">
+      <div class="search-box"><input placeholder="Search resources, owners, descriptions…" value="${esc(state.search)}" oninput="actions.setSearch(this.value)"></div>
+      <select onchange="actions.setSort(this.value)" style="padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:13px;background:var(--paper);">
+        <option value="newest" ${state.sort==='newest'?'selected':''}>Newest first</option>
+        <option value="oldest" ${state.sort==='oldest'?'selected':''}>Oldest first</option>
+        <option value="name" ${state.sort==='name'?'selected':''}>Name A–Z</option>
+      </select>
+      <button class="chip ${state.showFavoritesOnly?'active':''}" style="border-radius:10px;" onclick="actions.toggleFavoritesOnly()">★ Favorites only</button>
+    </div>
+    <div class="service-toolbar">
+      <strong>👷 Local Service Workers</strong>
+      <select onchange="actions.setServiceType(this.value)">
+        <option value="All">All workers</option>
+        ${SERVICE_TYPES.map(s=>`<option ${state.serviceType===s.name?'selected':''}>${esc(s.name)}</option>`).join('')}
+      </select>
+      <span class="location-note">${state.location?'📍 Location enabled — distance-aware search ready':'📍 Location optional'}</span>
+    </div>
+    <div class="grid service-grid">${workers.map(serviceCard).join('')}</div>
+    ${occasional.length ? `<h2 class="section-title" style="margin-top:26px;">🎪 Occasional & Event Resources</h2><div class="grid">${occasional.map(resourceCard).join('')}</div>` : ''}
+    <div class="chip-row">
+      ${chips.map(c=>`<span class="chip ${state.category===c?'active':''}" onclick="actions.setCategory('${c.replace(/'/g,"\\'")}')">${c==='All'?'All':catEmoji(c)+' '+c}</span>`).join('')}
+    </div>
+    ${list.length ? `<div class="grid">${list.map(resourceCard).join('')}</div>` :
+      `<div class="empty"><div class="e-emoji">🗄️</div>No resources match yet.<br>Be the first to share one.</div>`}
+  `;
+}
+
+function registeredWorkerCard(w){
+  return `<div class="card">
+    <div class="top-row"><div><div class="emoji">👷</div><h3>${esc(w.name)}</h3><div class="cat">${esc(w.skill)}</div></div><span class="stamp available">Registered</span></div>
+    <div class="desc">${esc(w.about||'Local service worker available for community work.')}</div>
+    <div class="meta-line"><span>Rate: <strong>₹${Number(w.rate).toLocaleString('en-IN')}/day</strong></span><span>${esc(w.area)}</span></div>
+    <div class="meta-line"><span>${esc(w.experience)} yrs experience</span><span>${esc(w.availability)}</span></div>
+    <div class="actions"><button class="btn-small" onclick="actions.openService('${esc(w.skill)}')">Request worker</button></div>
+  </div>`;
+}
+
+function registerWorkerView(){
+  const skills=SERVICE_TYPES;
+  const mine=state.registeredWorkers.filter(w=>w.registeredBy===state.profileName);
+  return `<div class="service-register-card">
+    <h2>Register as a Service Worker</h2>
+    <div class="worker-note">Offer your skills through The Commons. Choose your service, set your daily rate and service area, then make yourself available for local requests.</div>
+    <form onsubmit="event.preventDefault();actions.registerServiceWorker()">
+      <div class="register-grid">
+        <div class="field"><label>Worker name *</label><input id="workerName" required placeholder="Your full name"></div>
+        <div class="field"><label>Phone / contact *</label><input id="workerPhone" required placeholder="98765xxxxx"></div>
+      </div>
+      <div class="field"><label>Service / skill *</label>
+        <div class="register-options">${skills.map(s=>`<button type="button" class="register-option ${state.registerSkill===s.name?'sel':''}" onclick="actions.setRegisterSkill('${s.name.replace(/'/g,"\\'")}')">${s.emoji} ${esc(s.name)}</button>`).join('')}</div>
+        <input type="hidden" id="workerSkill" value="${esc(state.registerSkill||'')}">
+      </div>
+      <div class="register-grid">
+        <div class="field"><label>Experience (years)</label><input id="workerExperience" type="number" min="0" value="1"></div>
+        <div class="field"><label>Daily rate (₹) *</label><input id="workerRate" type="number" min="1" value="650" required></div>
+        <div class="field"><label>Service area *</label><input id="workerArea" required placeholder="e.g. Madurai North"></div>
+        <div class="field"><label>Work location *</label><div class="form-row"><input id="workerLocation" required placeholder="Address, landmark, or latitude, longitude"><button type="button" class="btn-outline" onclick="actions.setCurrentLocationField('workerLocation')">⌖ Use current location</button></div></div>
+        <div class="field"><label>Availability</label><select id="workerAvailability"><option>Available today</option><option>Weekdays</option><option>Weekends</option><option>By appointment</option></select></div>
+        <div class="field"><label>Transport</label><select id="workerTransport"><option>Own vehicle</option><option>Public transport</option><option>Customer pickup</option><option>Not required</option></select></div>
+      </div>
+      <div class="field"><label>About your service</label><textarea id="workerAbout" placeholder="Describe your skills, work types and anything customers should know."></textarea></div>
+      <button class="btn-primary" type="submit">Register as Service Worker</button>
+    </form>
+  </div>
+  ${mine.length?`<h2 class="section-title" style="margin-top:30px;">👷 Your registered services</h2><div class="grid">${mine.map(w=>`<div class="card"><div class="top-row"><div><div class="emoji">👷</div><h3>${esc(w.skill)}</h3><div class="cat">${esc(w.name)}</div></div><span class="stamp available">Active</span></div><div class="desc">${esc(w.about||'Community service worker')}</div><div class="meta-line"><span>₹${Number(w.rate).toLocaleString('en-IN')}/day</span><span>${esc(w.area)}</span></div><div class="location-line">📍 ${esc(w.workLocation||w.area)}</div><div class="actions"><button class="btn-ghost" onclick="actions.unregisterServiceWorker('${w.id}')">Remove registration</button>${w.workLocation?`<button class="btn-outline" onclick="actions.openMap(${JSON.stringify(w.workLocation)},'Work location')">🗺 Directions</button>`:''}</div></div>`).join('')}</div>`:''}`;
+}
+
+
+function workersView(){
+  const base = SERVICE_TYPES.filter(s=>state.serviceType==='All'||s.name===state.serviceType)
+    .map(s=>({...s,id:s.name,description:'Request this worker for a local job and provide the service location and travel distance.',unit:'day',travelRate:8}));
+  const registered = state.registeredWorkers
+    .filter(w=>state.serviceType==='All'||w.skill===state.serviceType)
+    .map(w=>({...w,id:w.id,name:w.skill+' — '+w.name,emoji:'👷',description:w.about||'Registered community service worker',unit:'day',travelRate:8}));
+  return `<div class="page-head"><div><div class="eyebrow">LOCAL SERVICES</div><h2>Workers</h2><p class="muted">Find community service workers and request them for local jobs.</p></div><button class="btn-outline" onclick="actions.useLocation()">⌖ Use my location</button>${state.location?`<button class="btn-outline" onclick="actions.openMap(state.location,'My location')">🗺 Open my map</button>`:''}</div>
+    <div class="service-toolbar"><span>Filter service</span><select onchange="actions.setServiceType(this.value)"><option value="All">All services</option>${SERVICE_TYPES.map(x=>`<option ${state.serviceType===x.name?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+    <div class="grid">${[...registered,...base].map(s=>`<div class="card"><div class="emoji">${s.emoji}</div><h3>${esc(s.name)}</h3><div class="cat">Service worker</div><div class="desc">${esc(s.description)}</div><div class="meta-line"><span>Base rate</span><b>₹${Number(s.rate||0).toLocaleString('en-IN')}/day</b></div>${s.workLocation?`<div class="location-line">📍 ${esc(s.workLocation)}</div>`:''}<div class="actions"><button class="btn-primary" onclick='actions.openService(${JSON.stringify(s.id)})'>Request</button><button class="btn-outline" onclick="actions.openChat('${esc(s.name)}')">Chat</button>${s.workLocation?`<button class="btn-outline" onclick="actions.openMap(${JSON.stringify(s.workLocation)},'Worker location')">🗺 Directions</button>`:''}</div></div>`).join('') || '<div class="empty">No workers found.</div>'}</div>`;
+}
+
+function requestsView(){
+  const meUid = window.currentUserUid();
+  const mine=state.workerRequests || [];
+  const incoming=state.requests.filter(q=>
+    q.type!=='service' && (q.ownerUid===meUid || q.ownerName===state.profileName) &&
+    q.requesterName!==state.profileName
+  );
+  const outgoing=state.requests.filter(q=>
+    q.type!=='service' && (q.requesterUid===meUid || q.requesterName===state.profileName)
+  );
+  const serviceMine=state.requests.filter(q=>
+    q.type==='service' && (q.requesterUid===meUid || q.requesterName===state.profileName)
+  );
+  const statusLabel = status => ({pending:'Pending',approved:'Approved',declined:'Declined',returned:'Returned'}[status] || status || 'Pending');
+  const statusClass = status => status==='approved'?'approved':status==='declined'?'declined':status==='returned'?'returned':'pending';
+  return `<div class="page-head"><div><div class="eyebrow">REQUEST CENTRE</div><h2>Requests</h2><p class="muted">Track requests you sent and requests you received. Status updates appear here automatically.</p></div></div>
+    <div class="panel"><h3>📨 Requests you sent to borrow items</h3>
+      ${outgoing.length?outgoing.map(q=>`<div class="list-card"><div><b>${esc(q.resourceName||'Shared resource')}</b><div class="muted">Owner: ${esc(q.ownerName||'Community member')} · Sent ${q.requestDate?new Date(q.requestDate).toLocaleString():'recently'}</div><div class="muted">${esc(q.message||'No message added')}</div>${q.dueDate?`<div class="muted">Needed until: ${esc(q.dueDate)}</div>`:''}</div><div class="right"><span class="status-pill ${statusClass(q.status)}">${statusLabel(q.status)}</span>${q.status==='approved'?'<div class="muted">The owner approved your request.</div>':''}${q.status==='declined'?'<div class="muted">The owner declined this request.</div>':''}${q.status==='returned'?'<div class="muted">This request is complete.</div>':''}</div></div>`).join(''):'<div class="muted">You have not sent any borrowing requests yet.</div>'}
+    </div>
+    <div class="panel"><h3>📥 Borrow requests for your resources</h3>
+      ${incoming.length?incoming.map(q=>`<div class="list-card"><div><b>${esc(q.resourceName)}</b><div class="muted">From ${esc(q.requesterName)} · ${esc(q.message||'No message')}</div>${q.senderAddress?`<div class="location-line">📍 Sender address: ${esc(q.senderAddress)}</div><div class="actions" style="margin-top:6px;"><button class="btn-outline" onclick="actions.openMap(${JSON.stringify(q.senderCoords||q.senderAddress)},'Sender address')">🗺 Directions to sender</button></div>`:'<div class="muted">Sender address not provided</div>'}${q.courier==='courier'?`<div class="muted">🚚 Courier requested · ₹${q.courierFee||0}</div>`:''}</div><div class="right"><span class="status-pill ${statusClass(q.status)}">${statusLabel(q.status)}</span><div class="actions">${q.status==='pending'?`<button class="btn-primary" onclick="actions.approve('${q.id}')">Approve</button><button class="btn-danger" onclick="actions.decline('${q.id}')">Decline</button>`:''}${q.status==='approved'?`<button class="btn-outline" onclick="actions.markReturned('${q.id}')">Mark returned</button>`:''}</div></div></div>`).join(''):'<div class="muted">No incoming borrow requests.</div>'}
+    </div>
+    <div class="panel"><h3>👷 Worker service requests</h3>${serviceMine.length?serviceMine.map(q=>`<div class="list-card"><div><b>${esc(q.serviceName||q.service||'Service request')}</b><div class="muted">${q.days||1} day(s) · 📍 ${esc(q.location||q.serviceLocation||'Location not added')} · ${q.km||q.travelKm||0} km travel</div></div><div class="right"><b>₹${Number(q.total||0).toLocaleString('en-IN')}</b><span class="status-pill ${statusClass(q.status)}">${statusLabel(q.status)}</span></div></div>`).join(''):'<div class="muted">No worker service requests yet.</div>'}</div>
+    <div class="panel"><h3>🧰 Worker requests</h3>${mine.length?mine.map(q=>`<div class="list-card"><div><b>${esc(q.service)}</b><div class="muted">${q.days} day(s) · 📍 ${esc(q.location)} · ${q.travelKm} km travel</div></div><div class="right"><b>₹${Number(q.total).toLocaleString('en-IN')}</b><span class="status-pill ${statusClass(q.status)}">${statusLabel(q.status)}</span></div></div>`).join(''):'<div class="muted">No worker requests yet.</div>'}</div>`;
+}
+function messagesView(){
+  const people=[...new Set(state.messages.filter(m=>m.from===state.profileName||m.to===state.profileName).map(m=>m.from===state.profileName?m.to:m.from))];
+  const msgs=state.currentChat?state.messages.filter(m=>(m.from===state.profileName&&m.to===state.currentChat)||(m.to===state.profileName&&m.from===state.currentChat)):[];
+  return `<div class="page-head"><div><div class="eyebrow">PRIVATE CHAT</div><h2>Messages</h2><p class="muted">Coordinate pickup, condition, timing and handover details.</p></div></div>
+    <div class="chat-shell"><div class="chat-list">${people.map(p=>`<button class="chat-person" onclick="actions.openChat('${esc(p)}')">💬 ${esc(p)}</button>`).join('')||'<div class="muted" style="padding:10px">Start a chat from a resource or worker card.</div>'}</div>
+    <div class="chat-window">${state.currentChat?`<h3>${esc(state.currentChat)}</h3><div class="chat-body">${msgs.map(m=>`<div class="bubble ${m.from===state.profileName?'mine':''}"><span>${esc(m.text)}</span><small>${esc(m.from)}</small></div>`).join('')||'<div class="muted">No messages yet.</div>'}</div><div class="compose"><input id="chatInput" placeholder="Write a message…" onkeydown="if(event.key==='Enter')actions.sendChat()"><button class="btn-primary" onclick="actions.sendChat()">Send</button></div>`:'<div class="muted">Choose a conversation.</div>'}</div></div>`;
+}
+
+function logisticsView(){
+  return `<div class="page-head"><div><div class="eyebrow">SAFE DELIVERY</div><h2>Logistics & Courier</h2><p class="muted">Arrange careful pickup and delivery for shared items.</p></div></div>
+    <div class="notice">Courier charge is separate from the resource charge. Confirm fragile-item handling, pickup and drop locations before dispatch.</div>
+    <div class="panel"><h3>New courier request</h3><div class="form-row"><input id="courierItem" placeholder="Item name"><select id="courierDir"><option>Borrower → Lender</option><option>Lender → Borrower</option></select><input id="courierPickup" placeholder="Pickup location"><button class="btn-outline" onclick="actions.setCurrentLocationField('courierPickup')">⌖</button><input id="courierDrop" placeholder="Delivery location"><button class="btn-outline" onclick="actions.setCurrentLocationField('courierDrop')">⌖</button><input id="courierFee" type="number" min="0" placeholder="Courier charge ₹"><button class="btn-primary" onclick="actions.createCourier($('#courierItem').value||'Shared item',$('#courierDir').value)">Create</button></div></div>
+    ${state.logistics.map(l=>`<div class="list-card"><div><b>🚚 ${esc(l.item)}</b><div class="muted">${esc(l.direction)} · 📍 ${esc(l.pickup)} → 📍 ${esc(l.drop)}</div><div class="actions" style="margin-top:6px;"><button class="btn-outline" onclick="actions.openMap(${JSON.stringify(l.pickup)},'Pickup location')">🗺 Pickup</button><button class="btn-outline" onclick="actions.openMap(${JSON.stringify(l.drop)},'Delivery location')">🗺 Delivery</button></div></div><div class="right"><b>₹${Number(l.fee).toLocaleString('en-IN')}</b><div class="status">${esc(l.status)}</div></div></div>`).join('')||'<div class="empty"><div class="e-emoji">🚚</div>No courier requests yet.</div>'}`;
+}
+
+function addView(){
+  const selected = state._formCategory || null;
+  const editing = state.editingId ? state.resources.find(r=>r.id===state.editingId) : null;
+  const img = state._formImage;
+  return `
+  <div class="form-card">
+    <h2>${editing ? 'Edit resource' : 'Share a resource'}</h2>
+    <form onsubmit="actions.submitResource(event)">
+      <div class="field"><label>Resource name</label><input id="f_name" placeholder="e.g. Extension ladder, 6ft" value="${editing?esc(editing.name):''}" required></div>
+      <div class="field"><label>Category</label>
+        <div class="cat-grid">
+          ${CATEGORIES.map(c=>`<div class="cat-opt ${selected===c.name?'sel':''}" onclick="actions.selectCatOpt('${c.name.replace(/'/g,"\\'")}')"><span class="em">${c.emoji}</span>${c.name}</div>`).join('')}
+        </div>
+      </div>
+      <div class="field"><label>Description</label><textarea id="f_desc" placeholder="Condition details, size, how to use it…">${editing?esc(editing.description):''}</textarea></div>
+      <div class="field"><label>Condition</label>
+        <select id="f_cond">${CONDITIONS.map(c=>`<option ${editing&&editing.condition===c?'selected':''}>${c}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Contact (phone or email, optional)</label><input id="f_contact" placeholder="e.g. 98765xxxxx" value="${editing?esc(editing.contact||''):''}"></div>
+      <div class="field"><label>Item location *</label><div class="form-row"><input id="f_location" placeholder="Address, landmark, or latitude, longitude" value="${editing?esc(editing.location||''):''}" required><button type="button" class="btn-outline" onclick="actions.setCurrentLocationField('f_location')">⌖ Use current location</button></div><div class="muted" style="margin-top:6px;">This location is shown to people requesting the item so they can get directions.</div></div>
+      <div class="field">
+        <label>Photo (optional)</label>
+        ${img ? `<div style="margin-bottom:8px;"><img src="${img}" style="max-width:140px;border-radius:8px;display:block;margin-bottom:6px;"><button type="button" class="btn-ghost" onclick="actions.clearPhoto()">Remove photo</button></div>` : ''}
+        <input type="file" accept="image/*" onchange="actions.onPhotoSelected(this)">
+      </div>
+      <button class="btn-primary" type="submit">${editing ? 'Save changes' : 'Add to the Commons'}</button>
+    </form>
+  </div>`;
+}
+
+function activityView(){
+  const mine = state.resources.filter(r=>r.ownerName===state.profileName);
+  const myReqs = state.requests.filter(r=>r.requesterName===state.profileName);
+  const reqsFor = id => state.requests.filter(r=>r.resourceId===id && r.status!=='declined');
+
+  const ownedBlocks = mine.length ? mine.map(r=>{
+    const rs = reqsFor(r.id);
+    return `
+    <div class="activity-block">
+      <div class="row1">
+        <div><span class="title">${catEmoji(r.category)} ${esc(r.name)}</span><div class="sub">${esc(r.category)} · ${r.status==='available'?'Available':'On loan to '+esc(r.borrowedBy||'')}</div>${r.location?`<div class="map-actions"><button class="btn-outline" onclick="actions.openMap(${JSON.stringify(r.location)},'Item location')">🗺 Directions</button></div>`:''}</div>
+      </div>
+      ${rs.filter(x=>x.status==='pending').map(x=>`
+        <div class="req-msg">Request from <strong>${esc(x.requesterName)}</strong>${x.message?': "'+esc(x.message)+'"':''}
+          <div class="req-actions">
+            <button class="btn-small" style="flex:none;padding:7px 14px;" onclick="actions.approve('${x.id}')">Approve</button>
+            <button class="btn-ghost" onclick="actions.decline('${x.id}')">Decline</button>
+          </div>
+        </div>`).join('')}
+      ${rs.filter(x=>x.status==='approved').map(x=>{
+        const overdue = x.dueDate && new Date(x.dueDate) < new Date();
+        return `
+        <div class="req-msg">On loan to <strong>${esc(x.requesterName)}</strong> since ${new Date(x.requestDate).toLocaleDateString()}
+          ${x.dueDate ? ` · due back ${new Date(x.dueDate).toLocaleDateString()}${overdue?' <span style="color:var(--accent2);font-weight:700;">(overdue)</span>':''}` : ''}
+          <div class="req-actions"><button class="btn-small" style="flex:none;padding:7px 14px;" onclick="actions.markReturned('${x.id}')">Mark returned</button></div>
+        </div>`;}).join('')}
+    </div>`;
+  }).join('') : `<div class="empty" style="padding:30px;">You haven't shared any resources yet.</div>`;
+
+  const reqBlocks = myReqs.length ? myReqs.map(x=>`
+    <div class="activity-block">
+      <div class="row1">
+        <div><span class="title">${esc(x.resourceName)}</span><div class="sub">Owner: ${esc(x.ownerName)} · Requested ${new Date(x.requestDate).toLocaleDateString()}${x.dueDate?' · due back '+new Date(x.dueDate).toLocaleDateString():''}</div></div>
+        <span class="status-pill ${x.status}">${x.status}</span>
+      </div>
+      ${x.message?`<div class="req-msg">"${esc(x.message)}"</div>`:''}
+    </div>`).join('') : `<div class="empty" style="padding:30px;">You haven't requested anything yet.</div>`;
+
+  return `
+    <h2 class="section-title">📋 Resources you've shared</h2>
+    ${ownedBlocks}
+    <h2 class="section-title" style="margin-top:30px;">🤝 Your requests</h2>
+    ${reqBlocks}
+  `;
+}
+
+function dashboardView(){
+  const total = state.resources.length;
+  const available = state.resources.filter(r=>r.status==='available').length;
+  const onLoan = state.resources.filter(r=>r.status==='borrowed').length;
+  const completed = state.requests.filter(r=>r.status==='returned').length;
+  const counts = {};
+  state.resources.forEach(r=> counts[r.category] = (counts[r.category]||0)+1);
+  const maxC = Math.max(1, ...Object.values(counts));
+  const bars = Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([cat,n])=>`
+    <div class="bar-row">
+      <div class="bl">${catEmoji(cat)} ${esc(cat)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(n/maxC*100)}%"></div></div>
+      <div class="bn">${n}</div>
+    </div>`).join('') || '<p style="color:var(--ink-soft)">No resources listed yet.</p>';
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num">${total}</div><div class="lbl">Resources listed</div></div>
+      <div class="stat-card"><div class="num">${available}</div><div class="lbl">Available now</div></div>
+      <div class="stat-card"><div class="num">${onLoan}</div><div class="lbl">Currently on loan</div></div>
+      <div class="stat-card"><div class="num">${completed}</div><div class="lbl">Exchanges completed</div></div>
+    </div>
+    <h2 class="section-title">By category</h2>
+    ${bars}
+    <div class="nav-hint">Tip: Every saved item, registered worker, pickup and delivery location can open turn-by-turn directions.</div><button class="btn-primary" style="max-width:220px;margin-top:10px;" onclick="actions.exportCSV()">⬇ Export data (CSV)</button>
+  `;
+}
+
+function modalView(){
+  if(state.modalService){
+    const s=state.modalService;
+    return `<div class="overlay" onclick="if(event.target===this) actions.closeService()"><div class="modal">
+      <h3>${s.emoji} ${esc(s.name)} request</h3>
+      <p style="color:var(--ink-soft);font-size:13.5px;">Base rate: <strong>₹${Number(s.rate).toLocaleString('en-IN')}/${esc(s.unit)}</strong></p>
+      <div class="field"><label>Number of days</label><input id="svcDays" type="number" min="1" value="1"></div>
+      <div class="field"><label>Travel distance (one way, km)</label><input id="svcKm" type="number" min="0" value="0"></div>
+      <div class="field"><label>Travel expense rate (₹/km)</label><input id="svcTravelRate" type="number" min="0" value="8"></div>
+      <p style="font-size:12.5px;color:var(--ink-soft);">Estimated charge = worker rate × days + travel distance × travel rate.</p>
+      <div class="modal-actions"><button class="btn-outline" onclick="actions.closeService()">Cancel</button><button class="btn-primary" style="flex:1;" onclick="actions.requestService()">Request worker</button></div>
+    </div></div>`;
+  }
+  if(!state.modalResource) return '';
+  const r = state.modalResource;
+  return `
+  <div class="overlay" onclick="if(event.target===this) actions.closeModal()">
+    <div class="modal">
+      <h3>${catEmoji(r.category)} Request: ${esc(r.name)}</h3>
+      <p style="color:var(--ink-soft);font-size:13.5px;margin-top:-6px;">Owner: <strong>${esc(r.ownerName)}</strong>${r.contact?' · contact available via Chat / Contact button':''}</p>
+      <div class="field"><label>Message to owner (optional)</label><textarea id="reqMsg" placeholder="What do you need it for, and for how long?"></textarea></div>
+      <div class="field"><label>Needed back by (optional)</label><input type="date" id="reqDue"></div>
+      <div class="field"><label>Your address (sender) — the owner will see this</label>
+        <div style="display:flex;gap:6px"><input id="reqAddr" style="flex:1" placeholder="House no., street, village, district" value="${esc(state.myAddress)}"><button type="button" class="btn-outline" onclick="actions.fillAddressFromGPS('reqAddr')">⌖ Current</button></div></div>
+      <div class="field"><label>Delivery</label><select id="reqCourier"><option value="self">Self pickup / return</option><option value="courier">Arrange careful courier</option></select></div>
+      <div class="field"><label>Courier charge (₹)</label><input type="number" min="0" id="reqCourierFee" value="0"></div>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="actions.closeModal()">Cancel</button>
+        <button class="btn-primary" style="flex:1;" onclick="actions.sendRequest()">Send request</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* Keeps your cursor in the same text box (and same position) after every redraw */
+/* ---------------- Feature 4: Map ---------------- */
+let mapObj=null, mapToken=0, geoQueue=Promise.resolve(), liveWatch=null, youMarker=null, lastRevAt=0, lastRevPos=null;
+const revCache={};
+async function reverseGeocode(lat,lon){
+  const k=lat.toFixed(4)+','+lon.toFixed(4);
+  if(revCache[k]) return revCache[k];
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${lat}&lon=${lon}`);
+    const j=await r.json();
+    if(j && j.display_name){ revCache[k]=j.display_name; return j.display_name; }
+  }catch(e){}
+  return `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+}
+function distM(a,b){ const R=6371000,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lon-a.lon);
+  const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function updateLocText(){
+  const el=document.getElementById('myLocText'); if(!el) return;
+  if(!state.location){ el.textContent='Location is off. Tap “Live location” to show where you are.'; return; }
+  const acc=state.location.acc?` (±${Math.round(state.location.acc)} m)`:'';
+  el.textContent=(state.locAddress||`${state.location.lat.toFixed(5)}, ${state.location.lon.toFixed(5)}`)+acc;
+}
+function addYouMarker(map){
+  return L.circleMarker([state.location.lat,state.location.lon],{radius:9,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1})
+    .addTo(map).bindPopup(()=>'📍 <b>You are here</b><br>'+esc(state.locAddress||'Finding address…'));
+}
+function applyCurrentPosition(pos, centreMap){
+  const here={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy};
+  state.location=here;
+  if(mapObj){
+    if(youMarker) youMarker.setLatLng([here.lat,here.lon]); else youMarker=addYouMarker(mapObj);
+    if(centreMap) mapObj.setView([here.lat,here.lon],here.acc<=100?16:(here.acc<=500?14:12));
+  }
+  if(Date.now()-lastRevAt>15000 && (!lastRevPos||distM(lastRevPos,here)>30)){
+    lastRevAt=Date.now(); lastRevPos=here;
+    reverseGeocode(here.lat,here.lon).then(address=>{ state.locAddress=address; updateLocText(); });
+  }
+  updateLocText();
+}
+function startLiveLocation(centre){
+  if(!navigator.geolocation){ toast('Location is not supported on this device'); return; }
+  // A manual tap always requests a fresh fix; do not simply reuse an old marker.
+  if(centre){
+    navigator.geolocation.getCurrentPosition(pos=>applyCurrentPosition(pos,true),err=>{
+      toast(err&&err.code===1?'Location permission was not granted':'Could not get a fresh location. Check device Location Services and try again.');
+    },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  }
+  if(liveWatch!==null) return;
+  let first=true;
+  liveWatch=navigator.geolocation.watchPosition(pos=>{
+    applyCurrentPosition(pos,first);
+    if(first){ first=false; toast('Live location on'); if(state.view!=='map') render(); }
+  },err=>{
+    liveWatch=null;
+    toast(err&&err.code===1?'Location permission was not granted':'Could not get your location. Turn on GPS and try again.');
+  },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+}
+
+const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
+function parseLatLon(t){
+  const m=String(t||'').match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if(!m) return null;
+  const lat=+m[1], lon=+m[2];
+  return (Math.abs(lat)<=90 && Math.abs(lon)<=180) ? {lat,lon} : null;
+}
+function geoCacheGet(){ try{ return JSON.parse(localStorage.getItem('commons:geo')||'{}'); }catch(e){ return {}; } }
+function geoCacheSet(c){ try{ localStorage.setItem('commons:geo',JSON.stringify(c)); }catch(e){} }
+function geocodeText(text){
+  const key=String(text||'').trim().toLowerCase();
+  const direct=parseLatLon(key);
+  if(direct) return Promise.resolve(direct);
+  const cache=geoCacheGet();
+  if(key in cache) return Promise.resolve(cache[key]);
+  // Free OpenStreetMap search: one request per second, results are remembered
+  const job=geoQueue.then(async()=>{
+    try{
+      const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q='+encodeURIComponent(text));
+      const j=await r.json();
+      const res=(j&&j[0])?{lat:+j[0].lat,lon:+j[0].lon}:null;
+      const c=geoCacheGet(); c[key]=res; geoCacheSet(c);
+      return res;
+    }catch(e){ return null; }
+  });
+  geoQueue=job.then(()=>sleepMs(1100),()=>sleepMs(1100));
+  return job;
+}
+function mapItems(){
+  const f=state.mapFilter||'all', items=[];
+  if(f!=='resources') (state.registeredWorkers||[]).forEach(w=>{
+    if(w.workLocation) items.push({emoji:'👷',title:(w.skill||'Worker')+' — '+(w.name||''),sub:'₹'+Number(w.rate||0).toLocaleString('en-IN')+'/day · '+(w.availability||'Available'),loc:w.workLocation});
+  });
+  if(f!=='workers') (state.resources||[]).forEach(r=>{
+    if(r.location) items.push({emoji:catEmoji(r.category),title:r.name,sub:(r.category||'')+' · '+(r.status==='available'?'Available':'On loan'),loc:r.location});
+  });
+  if(f!=='workers') (state.requests||[]).forEach(q=>{
+    if(!q.senderAddress) return;
+    const res=(state.resources||[]).find(r=>r.id===q.resourceId);
+    const mine=q.requesterName===state.profileName, toMe=!!res && res.ownerName===state.profileName;
+    if(!mine && !toMe) return;
+    items.push({emoji:'📦',title:mine?'Your address (sender)':'Sender: '+q.requesterName,sub:'For '+q.resourceName+' · '+q.status,loc:q.senderCoords||q.senderAddress,addr:q.senderAddress});
+  });
+  return items;
+}
+function setMapFilter(v){ state.mapFilter=v; state.mapPos=null; render(); }
+function mapView(){
+  const f=state.mapFilter||'all';
+  return `<div class="page-head"><div><div class="eyebrow">NEARBY</div><h2>Map</h2><p class="muted">See where workers and shared items are located. Tap a pin for details and directions.</p></div><button class="btn-outline" onclick="actions.useLocation()">⌖ Use my location</button></div>
+  <div class="service-toolbar"><span>Show</span><select onchange="setMapFilter(this.value)"><option value="all" ${f==='all'?'selected':''}>Workers and resources</option><option value="workers" ${f==='workers'?'selected':''}>Workers only</option><option value="resources" ${f==='resources'?'selected':''}>Resources only</option></select></div>
+  <div class="panel" style="margin:10px 0"><b>📍 Your current location</b><div id="myLocText" class="muted" style="margin:4px 0"></div>
+    <div class="map-actions"><button class="btn-outline" onclick="actions.useLocation()">⌖ Live location</button><button class="btn-outline" onclick="actions.saveCurrentAsAddress()">💾 Save as my address</button></div>
+    ${state.myAddress?`<div class="location-line">🏠 My saved address: ${esc(state.myAddress)}</div>`:''}</div>
+  <div id="mapStatus" class="muted" style="margin:8px 0">Loading map…</div>
+  <div id="commonsMap" style="height:480px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#e5e7eb"></div>`;
+}
+async function initMap(){
+  const el=document.getElementById('commonsMap'); if(!el) return;
+  const st=()=>document.getElementById('mapStatus');
+  if(typeof L==='undefined'){ if(st()) st().textContent='The map could not load. Check your internet and refresh.'; return; }
+  const token=++mapToken;
+  try{ if(mapObj) mapObj.remove(); }catch(e){}
+  const v=state.mapPos;
+  const start=v?[v.lat,v.lon]:(state.location?[state.location.lat,state.location.lon]:[20.59,78.96]);
+  const map=mapObj=L.map(el).setView(start, v?v.zoom:(state.location?12:5));
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  map.on('moveend',()=>{ const c=map.getCenter(); state.mapPos={lat:c.lat,lon:c.lng,zoom:map.getZoom()}; });
+  const pts=[];
+  youMarker=null;
+  if(state.location){
+    youMarker=addYouMarker(map);
+    pts.push([state.location.lat,state.location.lon]);
+  }
+  updateLocText();
+  const items=mapItems(); let missing=0, placed=0;
+  if(!items.length && st()) st().textContent='No locations added yet. Add a location when you share an item or register as a worker.';
+  for(let i=0;i<items.length;i++){
+    const it=items[i];
+    if(st()) st().textContent=`Placing pins… ${i+1} of ${items.length}`;
+    const pos=(it.loc&&typeof it.loc==='object')?it.loc:await geocodeText(it.loc);
+    if(token!==mapToken) return;
+    if(!pos){ missing++; continue; }
+    placed++; pts.push([pos.lat,pos.lon]);
+    const icon=L.divIcon({html:`<div style="font-size:26px;line-height:1">${it.emoji}</div>`,className:'',iconSize:[30,30],iconAnchor:[15,28],popupAnchor:[0,-26]});
+    L.marker([pos.lat,pos.lon],{icon}).addTo(map).bindPopup(`<b>${esc(it.title)}</b><br>${esc(it.sub)}${it.addr?'<br>📍 '+esc(it.addr):''}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${pos.lat},${pos.lon}&travelmode=driving" target="_blank" rel="noopener">🗺 Directions</a>`);
+  }
+  if(token!==mapToken) return;
+  if(pts.length && !state.mapPos) map.fitBounds(pts,{padding:[30,30],maxZoom:14});
+  if(state.location && liveWatch===null) startLiveLocation(false);
+  if(items.length && st()) st().textContent=`${placed} of ${items.length} pins placed.`+(missing?` ${missing} could not be found — try a clearer address or use "Use current location" when adding.`:'');
+}
+
+function render(){
+  const a = document.activeElement, r = root();
+  let keep = null;
+  if(a && r && r.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'file'){
+    const all = [...r.querySelectorAll('input,textarea,select')];
+    let s0=null, s1=null; try{ s0=a.selectionStart; s1=a.selectionEnd; }catch(e){}
+    keep = {i:all.indexOf(a), ph:a.getAttribute('placeholder'), id:a.id, s0, s1};
+  }
+  renderInner();
+  if(keep){
+    const all = [...r.querySelectorAll('input,textarea,select')];
+    let el = keep.id ? r.querySelector('#'+CSS.escape(keep.id)) : null;
+    if(!el && keep.ph) el = all.find(x=>x.getAttribute('placeholder')===keep.ph);
+    if(!el) el = all[keep.i];
+    if(el){ el.focus(); try{ if(keep.s0!==null) el.setSelectionRange(keep.s0,keep.s1); }catch(e){} }
+  }
+}
+function renderInner(){
+  if(!state.profileName){
+    root().innerHTML = gateView();
+    const inp = $('#nameInput'); if(inp) inp.focus();
+    return;
+  }
+  let body = '';
+  if(state.view==='browse') body = browseView();
+  else if(state.view==='workers') body = workersView();
+  else if(state.view==='map') body = mapView();
+  else if(state.view==='requests') body = requestsView();
+  else if(state.view==='messages') body = messagesView();
+  else if(state.view==='logistics') body = logisticsView();
+  else if(state.view==='add') body = addView();
+  else if(state.view==='registerWorker') body = registerWorkerView();
+  else if(state.view==='activity') body = activityView();
+  else if(state.view==='dashboard') body = dashboardView();
+
+  root().innerHTML = `
+    ${header()}
+    <div class="view">${body}</div>
+    ${modalView()}
+    <footer>The Commons · community sharing platform</footer>
+  `;
+  if(state.view==='map') setTimeout(initMap,0);
+}
+
+/* ---------------- init ---------------- */
+(async function init(){
+  await window.fbReady;
+  const [name, shared, favs] = await Promise.all([loadProfile(), loadShared(), loadFavorites()]);
+  state.profileName = name;
+  state.resources = shared.resources;
+  state.requests = shared.requests;
+  state.favorites = favs;
+  try{
+    const wr = await window.storage.get('serviceWorkers', true);
+    state.registeredWorkers = wr ? JSON.parse(wr.value) : [];
+  }catch(e){ state.registeredWorkers = []; }
+  try{
+    const fx = await window.storage.get('commons:features', false);
+    if(fx){
+      const d = JSON.parse(fx.value);
+      state.workerRequests = d.workerRequests || [];
+      state.messages = d.messages || [];
+      state.logistics = d.logistics || [];
+    }
+  }catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>
